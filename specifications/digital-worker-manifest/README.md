@@ -16,14 +16,24 @@ Define a portable, machine-readable way to describe a digital worker, including 
 - Required runtime or protocol compatibility declarations.
 - Links to applicable policy and security documentation.
 
+## Validation materials
+
+- [Draft specification](SPEC.md)
+- [Experimental JSON Schema](schema/manifest.schema.json)
+- [Valid examples](examples/valid/)
+- [Invalid examples](examples/invalid/)
+- [Automated schema tests](../../../tests/test_digital_worker_manifest.py)
+
+The schema and tests are experimental aids for the 0.1.0 draft. They are not a stable or normative conformance target. A passing validation does not establish trust, safety, identity, or authorization.
+
 ## Out of scope for this draft
 
 This proposal does not define an execution runtime, hosting model, commercial service, vendor-specific control plane, or permission to perform actions.
 
 ## Open questions
 
-- Which fields must be mandatory for the first interoperable version?
+- Should worker identifiers use URI-based identifiers or a registry-specific namespace?
 - How should extensions and unknown fields be handled?
-- Which existing schema format best supports validation and evolution?
+- How should signatures and provenance be represented?
 
-No schema is normative yet. Feedback and alternative designs are welcome.
+No stable standard is published. Feedback and alternative designs are welcome.
