@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate:
+  ajv-cross-validator:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
