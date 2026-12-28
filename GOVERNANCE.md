@@ -1,14 +1,13 @@
 # Project Governance
 
 ## Purpose
-
 This document describes the initial decision-making model for the public 1xQ+ Open Standards repository. It is intentionally lightweight and may evolve through public review.
 
 ## Roles
 
 - **Maintainers** steward the repository, review contributions, manage releases, and publish specification status changes.
 - **Contributors** propose changes through issues, discussions, and pull requests.
-- **Community participants** provide feedback and use the published materials in accordance with the applicable license, once one is approved.
+- **Community participants** provide feedback and use the published materials in accordance with the applicable license identified in the [license map](LICENSES/README.md).
 
 ## Decision process
 
