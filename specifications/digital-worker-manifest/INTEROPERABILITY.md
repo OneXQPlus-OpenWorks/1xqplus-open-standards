@@ -42,11 +42,13 @@ The implementation must validate against the published schema rather than reimpl
 
 ## Evidence register
 
+All six latest CI runs below were verified on PR head `868574b33af408c8c2d7220f887dc93bf2900cc4`.
+
 | Implementation path | Validator/runtime | Results | Evidence | Classification |
 |---|---|---|---|---|
-| Python reference helper | jsonschema 4.23.0 with format-nongpl; Python 3.12 | 14/14 automated tests passed | R1.3.6 PR Run #29; [run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52324895662) | Internal reference implementation |
-| Ajv cross-validator | Ajv 8.21.0; ajv-formats 3.0.1; Node.js 22 | 7/7 vectors passed; schema/vector blob SHA checks matched; invalid URI rejected | R1.3.6 PR Run #14; [run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52324895724) | Internal cross-validator only |
-| JSONSchemer cross-validator | JSONSchemer 2.5.0; Ruby 3.3.14 | 7/7 vectors passed; schema/vector blob SHA checks matched; invalid URI rejected | R1.3.6 push Run #3 [run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52324886972) and PR Run #4 [run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52324895679) | Internal cross-validator only |
+| Python reference helper | jsonschema 4.23.0 with format-nongpl; Python 3.12 | 14/14 automated tests passed in both push and pull_request workflows | [Push Run #31](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325058217); [PR Run #32](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325063941) | Internal reference implementation |
+| Ajv cross-validator | Ajv 8.21.0; ajv-formats 3.0.1; Node.js 22 | 7/7 vectors passed in both push and pull_request workflows; schema/vector blob SHA checks and URI-format assertion passed | [Push Run #16](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325058116); [PR Run #17](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325063952) | Internal cross-validator only |
+| JSONSchemer cross-validator | JSONSchemer 2.5.0; Ruby 3.3.14 | 7/7 vectors passed in both push and pull_request workflows; schema/vector blob SHA checks and URI-format assertion passed | [Push Run #6](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325058097); [PR Run #7](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325064030) | Internal cross-validator only |
 | External implementation report #1 | Not yet submitted | — | — | Pending |
 | External implementation report #2 | Not yet submitted | — | — | Optional |
 
