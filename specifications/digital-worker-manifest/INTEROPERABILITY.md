@@ -45,7 +45,7 @@ The implementation must validate against the published schema rather than reimpl
 | Implementation | Maintainer/project independence | Version and runtime | Vector results | Evidence | Status |
 |---|---|---|---|---|---|
 | Repository Python reference helper | Same repository | Python 3.12; jsonschema 4.23.0 with format-nongpl extra | 14/14 automated tests pass | GitHub Actions Runs #14 and #15 on commit `a45d64c5ab2dbc90fa42173f00509453d8cc9394` | Reference only |
-| Ajv cross-validator workflow | Validator maintained externally; test harness and orchestration are in this repository | Ajv 8.21.0; ajv-formats 3.0.1; Node.js 22 | Seven-vector run pending | [Ajv cross-validator workflow](../../../../.github/workflows/ajv-manifest-conformance.yml); [runner](../../../../tools/ajv-manifest-conformance.mjs) | Internal cross-check only; not an external submission |
+| Ajv cross-validator workflow | Validator maintained externally; test harness and orchestration are in this repository | Ajv 8.21.0; ajv-formats 3.0.1; Node.js 22 | Seven-vector run pending | [Ajv cross-validator workflow](../../.github/workflows/ajv-manifest-conformance.yml); [runner](../../tools/ajv-manifest-conformance.mjs) | Internal cross-check only; not an external submission |
 | External implementation report #1 | Not yet submitted | — | — | — | Pending |
 | External implementation report #2 | Not yet submitted | — | — | — | Optional |
 
