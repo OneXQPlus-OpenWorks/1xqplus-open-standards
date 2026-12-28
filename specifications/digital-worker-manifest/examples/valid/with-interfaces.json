@@ -1,0 +1,40 @@
+{
+  "manifestVersion": "0.1.0",
+  "workerId": "urn:example:workers:report-builder",
+  "name": "Report Builder",
+  "description": "Creates a report from structured input provided by a caller.",
+  "issuer": {
+    "name": "Example Organization",
+    "identifier": "https://example.org/issuers/example"
+  },
+  "interfaces": [
+    {
+      "name": "report-request",
+      "direction": "input",
+      "description": "Structured report request."
+    },
+    {
+      "name": "report-result",
+      "direction": "output",
+      "description": "Generated report metadata."
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "https://example.org/capabilities/report-generation",
+      "description": "Declares report-generation functionality; does not grant permission to invoke it."
+    }
+  ],
+  "constraints": ["Caller authorization is evaluated independently."],
+  "compatibility": {
+    "protocols": ["example-workflow/1"],
+    "schemas": ["https://example.org/schemas/report-request/1.0.0"]
+  },
+  "documentation": ["https://example.org/docs/report-builder"],
+  "extensions": {
+    "example.org.profile": {
+      "profileVersion": "1",
+      "labels": ["sample", "non-production"]
+    }
+  }
+}
