@@ -35,7 +35,7 @@ A result is eligible for the evidence register only after maintainers can reprod
 
 | Date (UTC) | Project | Channel | Reference | Status |
 |---|---|---|---|---|
-| 2026-12-28 | Hyperjump JSON Schema | Public GitHub Discussion, General | https://github.com/hyperjump-io/json-schema/discussions/216 | Published by `OnE-XQ-Plus-open`; awaiting maintainer response; no reply recorded in repository at last check |
+| 2026-12-28 | Hyperjump JSON Schema | Public GitHub Discussion, General | https://github.com/hyperjump-io/json-schema/discussions/216 | Published by `OnE-XQ-Plus-open`; awaiting maintainer response; no reply recorded at latest check |
 
 The invitation asks for an optional independent run of all seven vectors. Publication of an invitation is not a response, test execution, endorsement, or compatibility evidence.
 
@@ -64,11 +64,20 @@ The invitation asks for an optional independent run of all seven vectors. Public
 
 ## Current known evidence
 
-- Internal Python reference tests: 14/14 passed in R1.3.6 PR Run #29.
-- Internal Ajv cross-validator: 7/7 vectors passed in R1.3.6 PR Run #14.
-- Internal JSONSchemer cross-validator: 7/7 vectors passed in R1.3.6 push Run #3 and PR Run #4, using JSONSchemer 2.5.0 and Ruby 3.3.14. All schema/vector Git blob SHA checks matched; URI format assertion was enabled.
-- The initial JSONSchemer workflow attempt failed before validator installation because Ruby 3.3.6 was unavailable on the Ubuntu 26.04 runner. The workflow was corrected to Ruby 3.3.14, and both subsequent push and PR runs passed.
-- External outreach: one invitation published to Hyperjump Discussion #216; no maintainer response/report recorded at last check.
+Verified on PR head `868574b33af408c8c2d7220f887dc93bf2900cc4`:
+
+- Internal Python reference workflow: push Run #31 and pull_request Run #32 passed all 14 automated tests.
+- Internal Ajv cross-validator: push Run #16 and pull_request Run #17 passed all seven vectors.
+- Internal JSONSchemer cross-validator: push Run #6 and pull_request Run #7 passed all seven vectors using JSONSchemer 2.5.0 / Ruby 3.3.14.
+- All six latest GitHub Actions jobs completed successfully. The validator workflows checked the current schema/vector blob hashes and URI-format assertion.
+- Run links:
+  - Python push: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325058217
+  - Python pull_request: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325063941
+  - Ajv push: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325058116
+  - Ajv pull_request: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325063952
+  - JSONSchemer push: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325058097
+  - JSONSchemer pull_request: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52325064030
+- External outreach: one invitation published to Hyperjump Discussion #216; no maintainer response/report recorded at latest check.
 - External implementation reports received: none.
 - External interoperability claim: not established.
 
