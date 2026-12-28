@@ -77,3 +77,13 @@ Six fresh GitHub Actions runs completed successfully on the current head:
 All six jobs completed with conclusion `success`; the corresponding validation steps completed successfully. These are internal repository CI runs, not external implementation submissions.
 
 Hyperjump Discussion #216 was checked live on 28 December 2026 and showed zero replies. No external report, endorsement, or independently reproduced implementation is recorded. External interoperability remains unproven.
+
+
+## Additional verified CI snapshot — commit 57c493ce3b3ef33393ddd45156bf2855582b959f
+
+Six push and pull_request workflows completed successfully on this commit:
+- Python: [push #41](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330455589), [PR #42](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330460801); schema, test-vector, and conformance-runner test steps passed.
+- Ajv: [push #26](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330455513), [PR #27](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330461024); seven-vector validation steps passed.
+- JSONSchemer: [push #16](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330455516), [PR #17](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330460849); seven-vector validation steps passed.
+
+These are internal CI checks only. External maintainer response, independent report, and external reproduction remain absent.
