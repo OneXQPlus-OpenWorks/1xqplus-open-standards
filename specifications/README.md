@@ -6,7 +6,7 @@ This directory contains proposals for open, interoperable interfaces and convent
 
 | Specification | Status | Purpose |
 |---|---|---|
-| [Digital Worker Manifest](digital-worker-manifest/README.md) · [Draft specification](digital-worker-manifest/SPEC.md) · [Experimental schema](digital-worker-manifest/schema/manifest.schema.json) · [Conformance profile](digital-worker-manifest/CONFORMANCE.md) | Draft | Portable description of a digital worker and its declared operating boundaries |
+| [Digital Worker Manifest](digital-worker-manifest/README.md) · [Draft specification](digital-worker-manifest/SPEC.md) · [Experimental schema](digital-worker-manifest/schema/manifest.schema.json) · [Conformance profile](digital-worker-manifest/CONFORMANCE.md) · [Interoperability evidence](digital-worker-manifest/INTEROPERABILITY.md) | Draft | Portable description of a digital worker and its declared operating boundaries |
 | [Agent Capability Contract](agent-capability-contract/README.md) · [Draft specification](agent-capability-contract/SPEC.md) | Draft | Machine-readable declaration of agent capabilities and constraints |
 | [Workflow Interoperability](workflow-interoperability/README.md) · [Draft specification](workflow-interoperability/SPEC.md) | Draft | Portable workflow structure and exchange semantics |
 | [MCP Integration Contract](mcp-integration-contract/README.md) · [Draft specification](mcp-integration-contract/SPEC.md) | Draft | Consistent description of integrations that use Model Context Protocol |

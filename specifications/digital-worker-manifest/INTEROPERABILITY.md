@@ -35,7 +35,7 @@ The implementation must validate against the published schema rather than reimpl
 
 | Implementation | Maintainer/project independence | Version and runtime | Vector results | Evidence | Status |
 |---|---|---|---|---|---|
-| Repository Python reference helper | Same repository | Python 3.12; jsonschema 4.23.0 | Covered by repository CI | GitHub Actions R1.3 CI; extended R1.3.1 run pending | Reference only |
+| Repository Python reference helper | Same repository | Python 3.12; jsonschema 4.23.0 with format-nongpl extra | Covered by repository CI | R1.3.1 hosted CI pending | Reference only |
 | Independent implementation #2 | Not yet submitted | — | — | — | Pending |
 
 ## Current conclusion

@@ -25,12 +25,12 @@ The automated suite also checks the runner's documented exit code for an invalid
 
 ## Run the conformance helper
 
-Requires Python 3.12+ and the pinned `jsonschema==4.23.0` dependency.
+Requires Python 3.12+ and `jsonschema[format-nongpl]==4.23.0`. The optional format validators are required because JSON Schema's `format` keyword is not fully enforced when the corresponding checker dependency is absent.
 
 From the repository root:
 
 ```sh
-python -m pip install "jsonschema==4.23.0"
+python -m pip install "jsonschema[format-nongpl]==4.23.0"
 python tools/manifest-conformance.py specifications/digital-worker-manifest/examples/valid/minimal.json
 ```
 
