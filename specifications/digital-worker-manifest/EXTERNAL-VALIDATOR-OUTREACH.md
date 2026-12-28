@@ -1,6 +1,6 @@
 # External Validator Outreach Pack — Digital Worker Manifest 0.1.0
 
-**Status:** Preparation only. No external maintainer has been contacted.
+**Status:** First public invitation published; awaiting maintainer response.
 **Profile:** Experimental, non-normative Draft 2020-12.
 **Evidence target:** All seven vectors in `specifications/digital-worker-manifest/conformance/0.1.0/test-vectors.json`.
 
@@ -10,11 +10,11 @@ Invite independently maintained JSON Schema validator projects to execute the pu
 
 ## Candidate shortlist (research only; not tested against this profile)
 
-| Candidate | Public project | Draft 2020-12 evidence | Format assertion considerations | Priority |
+| Candidate | Public project | Draft 2020-12 evidence | Format assertion considerations | Priority / status |
 |---|---|---|---|---|
-| Hyperjump JSON Schema | https://github.com/hyperjump-io/json-schema | Project documents Draft 2020-12 support | Load `@hyperjump/json-schema/formats` and explicitly enable format validation with `setShouldValidateFormat(true)`; verify URI format behavior in the pilot | First |
-| JSONSchemer (Ruby) | https://github.com/davishmcclurg/json_schemer | Project documentation and release metadata list Draft 2020-12 | Confirm the exact release's URI format assertion behavior and options before execution | Second |
-| SchemaSafe | https://github.com/ExodusOSS/schemasafe | Project documents Draft 2020-12 support | URI format may require explicit custom-format configuration; do not assume default format behavior | Third |
+| Hyperjump JSON Schema | https://github.com/hyperjump-io/json-schema | Project documents Draft 2020-12 support | Load `@hyperjump/json-schema/formats` and explicitly enable format validation with `setShouldValidateFormat(true)`; verify URI format behavior in the pilot | First — invitation published; awaiting response |
+| JSONSchemer (Ruby) | https://github.com/davishmcclurg/json_schemer | Project documentation and release metadata list Draft 2020-12 | Confirm exact release behavior for URI format assertion and record the configuration used | Second — research complete; invitation not sent |
+| SchemaSafe | https://github.com/ExodusOSS/schemasafe | Project documents Draft 2020-12 support | URI format may require explicit custom-format configuration; do not assume default format behavior | Third — research complete; invitation not sent |
 
 These candidates are not endorsements. A support statement for a dialect does not prove that every profile keyword, format assertion, or test vector behaves as required.
 
@@ -31,6 +31,14 @@ These candidates are not endorsements. A support statement for a dialect does no
 
 A result is eligible for the evidence register only after maintainers can reproduce or independently inspect the complete report. A project merely listed here is not evidence.
 
+## Outreach log
+
+| Date (UTC) | Project | Channel | Reference | Status |
+|---|---|---|---|---|
+| 2026-12-28 | Hyperjump JSON Schema | Public GitHub Discussion, General | https://github.com/hyperjump-io/json-schema/discussions/216 | Published by `OnE-XQ-Plus-open`; awaiting maintainer response; no reply visible at last check |
+
+The invitation asks for an optional independent run of all seven vectors. Publication of an invitation is not a response, test execution, endorsement, or compatibility evidence.
+
 ## Suggested public invitation
 
 > Hello,
@@ -43,11 +51,12 @@ A result is eligible for the evidence register only after maintainers can reprod
 >
 > Thank you for considering it.
 
-**Send status:** Not sent. Obtain maintainer approval before contacting any external project or posting this invitation outside this repository.
+**Next external contact:** JSONSchemer (Ruby), only after the outreach content and target channel are reviewed. Do not send repeated or unsolicited follow-ups. Participation remains optional.
 
 ## Evidence classification
 
 - `RESEARCHED_CANDIDATE`: public documentation indicates relevant dialect support; no profile execution evidence.
+- `INVITATION_PUBLISHED`: public invitation is visible; no response or execution evidence implied.
 - `EXECUTED_INTERNAL`: run by this repository's maintainers or CI; not an external report.
 - `EXTERNAL_REPORT_RECEIVED`: report submitted by an independently maintained project.
 - `REPRODUCED`: maintainers verified all seven outcomes and supporting evidence.
@@ -55,8 +64,9 @@ A result is eligible for the evidence register only after maintainers can reprod
 
 ## Current known evidence
 
-- Internal Python reference runner: 14 automated tests passed in R1.3.3 CI.
-- Internal Ajv cross-validator: seven of seven vectors passed in R1.3.3 CI.
+- Internal Python reference runner: 14 automated tests passed in R1.3.4 CI.
+- Internal Ajv cross-validator: seven of seven vectors passed in R1.3.4 CI.
+- External outreach: one invitation published to Hyperjump Discussion #216; no maintainer response/report recorded at last check.
 - External implementation reports received: none.
 - External interoperability claim: not established.
 
