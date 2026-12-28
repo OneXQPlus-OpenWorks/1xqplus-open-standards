@@ -34,9 +34,23 @@ A manifest is descriptive metadata. It MUST NOT be interpreted as proof of trust
 | documentation | Public documentation references | Optional |
 | extensions | Namespaced extension data | Optional |
 
-This table is a proposal, not a finalized schema.
+This table and the companion schema are proposals, not finalized normative requirements.
 
-## 4. Processing model
+## 4. Serialization and validation profile
+
+For this draft profile, JSON is the canonical example serialization. YAML may be considered in a future revision but is not part of this validation profile.
+
+- The companion schema uses JSON Schema Draft 2020-12.
+- Schema file: [manifest.schema.json](schema/manifest.schema.json).
+- Valid and invalid test vectors are in [examples/](examples/).
+- Automated checks are implemented in [tests/test_digital_worker_manifest.py](../../../tests/test_digital_worker_manifest.py).
+- The schema accepts exactly the 0.1.0 manifest version; consumers should reject unsupported versions rather than silently reinterpret them.
+- Core objects reject undeclared properties. Extension data is isolated under extensions and uses namespaced keys.
+- URI format checks are performed by validators that enable the JSON Schema format checker.
+
+The schema is an experimental validation aid for this draft, not a stable or normative conformance target. A successful validation only establishes structural compatibility with this draft schema.
+
+## 5. Processing model
 
 1. A producer creates a manifest and identifies its format version.
 2. A consumer validates syntax and required fields.
@@ -46,25 +60,29 @@ This table is a proposal, not a finalized schema.
 
 Consumers SHOULD reject malformed manifests and MUST NOT silently treat unknown critical fields as understood.
 
-## 5. Security and privacy
+## 6. Security and privacy
 
 - Secrets, credentials, access tokens, private keys, and customer records MUST NOT be included.
 - Public URLs SHOULD be limited to information intended for public disclosure.
 - Consumers MUST treat manifest content as untrusted input.
 - A declared capability MUST NOT grant permission to invoke it.
 - Implementations SHOULD limit resource use while parsing untrusted manifests.
+- Schema validation does not verify the truth of claims, issuer identity, signatures, trustworthiness, or authorization.
+- Extension values are untrusted input and must not be executed or interpreted as instructions.
 
-## 6. Compatibility and evolution
+## 7. Compatibility and evolution
 
 Format versions SHOULD use explicit major/minor/patch semantics. A breaking change to required-field meaning or interpretation requires a new major version. Unknown optional extension fields SHOULD be preserved where safe.
 
-## 7. Open questions
+The 0.1.0 schema is intentionally narrow. Changes to its required fields or interpretation must be documented and reviewed as draft compatibility changes; consumers must not assume forward compatibility.
 
-- Should the canonical serialization be JSON, YAML, or both?
-- Should worker identifiers use URI-based identifiers or a registry-specific namespace?
+## 8. Open questions
+
+- Should worker identifiers be formally constrained to URI syntax, or remain issuer-scoped opaque identifiers?
 - How should signatures and provenance be represented without coupling the format to one identity system?
 - Which fields are essential for a minimal interoperable profile?
+- Should future revisions define a standard vocabulary for constraints and capability references?
 
-## 8. Conformance
+## 9. Conformance
 
-No conformance claim is available for this draft. A future stable version must publish a normative schema, test vectors, and interoperability criteria.
+No conformance claim is available for this draft. The schema and test vectors are development aids only. A future stable version must publish a normative schema, test vectors, security analysis, and interoperability criteria.
