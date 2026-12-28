@@ -109,3 +109,15 @@ Run links:
 - JSONSchemer pull_request: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328778649
 
 These are internal CI checks. They do not count as an external report or independent reproduction. Hyperjump Discussion #216 still has zero replies.
+
+## Additional verified CI snapshot — commit 57c493ce (28 December 2026)
+
+Six successful internal workflows were verified on commit `57c493ce3b3ef33393ddd45156bf2855582b959f`:
+- Python push Run #41: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330455589
+- Python pull_request Run #42: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330460801
+- Ajv push Run #26: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330455513
+- Ajv pull_request Run #27: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330461024
+- JSONSchemer push Run #16: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330455516
+- JSONSchemer pull_request Run #17: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52330460849
+
+All six workflow jobs completed successfully. Python schema/test-vector/conformance test steps and Ajv/JSONSchemer seven-vector validation steps succeeded. These remain internal repository CI checks, not external reports or independent implementation evidence.
