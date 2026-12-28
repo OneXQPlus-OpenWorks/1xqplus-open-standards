@@ -13,10 +13,14 @@ This repository is in its initial public-foundation phase. The proposals under `
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Governance](GOVERNANCE.md)
 - [Security Policy](SECURITY.md)
+- [License map](LICENSES/README.md)
 
-## License status
+## Licensing
 
-A license has not yet been selected or added. Public visibility does not grant permission to reuse, modify, or redistribute repository contents. Please do not assume an open-source license applies until the project publishes an explicit license.
+- Original software source code: **Apache License 2.0** — see [LICENSE](LICENSE).
+- Original specifications and documentation: **Creative Commons Attribution 4.0 International (CC BY 4.0)** — see [LICENSE-DOCUMENTATION.md](LICENSE-DOCUMENTATION.md).
+
+Third-party materials and files with their own license notices are excluded from these defaults. See the license notices for scope and attribution requirements.
 
 ## Project principles
 
