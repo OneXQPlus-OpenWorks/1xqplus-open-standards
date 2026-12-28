@@ -8,6 +8,7 @@ on:
       - ".github/workflows/ajv-manifest-conformance.yml"
   push:
     branches:
+      - "main"
       - "foundation/r1-public-repository-foundation"
     paths:
       - "specifications/digital-worker-manifest/**"
