@@ -10,6 +10,7 @@ This repository is in its initial public-foundation phase. The proposals under `
 
 - [Specifications index](specifications/README.md)
 - [Contributing](CONTRIBUTING.md)
+- [Community support](SUPPORT.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Governance](GOVERNANCE.md)
 - [Security Policy](SECURITY.md)
