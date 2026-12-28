@@ -5,6 +5,7 @@ on:
     paths:
       - "specifications/digital-worker-manifest/**"
       - "tests/test_digital_worker_manifest.py"
+      - "tools/manifest-conformance.py"
       - ".github/workflows/validate-digital-worker-manifest.yml"
   workflow_dispatch:
 
@@ -31,5 +32,5 @@ jobs:
       - name: Install pinned validator
         run: python -m pip install --disable-pip-version-check "jsonschema==4.23.0"
 
-      - name: Validate schema and examples
+      - name: Run schema, test-vector, and conformance-runner tests
         run: python -m unittest discover -s tests -p "test_digital_worker_manifest.py" -v
