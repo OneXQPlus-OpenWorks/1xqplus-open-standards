@@ -1,5 +1,7 @@
 import copy
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -10,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "specifications/digital-worker-manifest/schema/manifest.schema.json"
 VALID_DIR = ROOT / "specifications/digital-worker-manifest/examples/valid"
 INVALID_DIR = ROOT / "specifications/digital-worker-manifest/examples/invalid"
+RUNNER = ROOT / "tools/manifest-conformance.py"
 
 
 class DigitalWorkerManifestSchemaTests(unittest.TestCase):
@@ -17,9 +20,7 @@ class DigitalWorkerManifestSchemaTests(unittest.TestCase):
     def setUpClass(cls):
         cls.schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(cls.schema)
-        cls.validator = Draft202012Validator(
-            cls.schema, format_checker=FormatChecker()
-        )
+        cls.validator = Draft202012Validator(cls.schema, format_checker=FormatChecker())
         cls.valid_examples = {
             path.name: json.loads(path.read_text(encoding="utf-8"))
             for path in sorted(VALID_DIR.glob("*.json"))
@@ -61,6 +62,37 @@ class DigitalWorkerManifestSchemaTests(unittest.TestCase):
         document = copy.deepcopy(next(iter(self.valid_examples.values())))
         document["unexpected"] = True
         self.assertNotEqual(list(self.validator.iter_errors(document)), [])
+
+    def test_conformance_runner_accepts_valid_manifest(self):
+        path = VALID_DIR / "minimal.json"
+        result = subprocess.run(
+            [sys.executable, str(RUNNER), str(path)],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertTrue(report["results"][0]["valid"])
+
+    def test_conformance_runner_rejects_invalid_manifest(self):
+        path = INVALID_DIR / "missing-worker-id.json"
+        result = subprocess.run(
+            [sys.executable, str(RUNNER), str(path)],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 1, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertFalse(report["results"][0]["valid"])
+
+    def test_conformance_runner_accepts_multiple_valid_manifests(self):
+        paths = sorted(VALID_DIR.glob("*.json"))
+        result = subprocess.run(
+            [sys.executable, str(RUNNER), *(str(path) for path in paths)],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(len(report["results"]), len(paths))
+        self.assertTrue(all(item["valid"] for item in report["results"]))
 
 
 if __name__ == "__main__":
