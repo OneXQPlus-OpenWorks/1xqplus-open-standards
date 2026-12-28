@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://onexqplus-openworks.github.io/1xqplus-open-standards/specifications/digital-worker-manifest/schema/manifest.schema.json",
+  "$id": "urn:one-xq-plus:open-standards:digital-worker-manifest:0.1.0",
   "title": "Digital Worker Manifest",
   "description": "Validation schema for the 0.1.0 public-review draft. This schema is experimental and is not a stable conformance target.",
   "type": "object",
