@@ -25,9 +25,18 @@ Draft specifications should identify their status, scope, terminology, normative
 
 Maintainers may request clarification, revisions, or additional review. A pull request is not accepted until it is merged by an authorized maintainer.
 
-## Licensing
+## Licensing of contributions
 
-A public repository is not, by itself, a grant of copyright or patent rights. Until an explicit license is added and approved, do not assume that repository contents may be reused, modified, or redistributed. Contributions must not be submitted on terms that conflict with a license later approved for the project.
+By intentionally submitting a contribution for inclusion, you agree that:
+
+- Original software source-code contributions are submitted under Apache License 2.0.
+- Original specification and documentation contributions are submitted under CC BY 4.0.
+- You have the right to submit the contribution under the applicable license.
+- You identify third-party material and its license, and do not submit material whose terms conflict with the applicable project license.
+
+These terms do not transfer ownership of your contribution. If you cannot agree to the applicable license for your contribution, discuss it with maintainers before submitting it.
+
+See [LICENSES/README.md](LICENSES/README.md) for the license map and [LICENSE-DOCUMENTATION.md](LICENSE-DOCUMENTATION.md) for documentation scope.
 
 ## Security
 
