@@ -1,6 +1,6 @@
 # External Validator Outreach Pack — Digital Worker Manifest 0.1.0
 
-**Status:** First public invitation published; awaiting maintainer response.
+**Status:** One public invitation published; three internal validator paths pass; external report pending.
 **Profile:** Experimental, non-normative Draft 2020-12.
 **Evidence target:** All seven vectors in `specifications/digital-worker-manifest/conformance/0.1.0/test-vectors.json`.
 
@@ -8,19 +8,19 @@
 
 Invite independently maintained JSON Schema validator projects to execute the published seven-vector profile and optionally submit reproducible evidence. This is not a certification, endorsement, or request to change another project's roadmap.
 
-## Candidate shortlist (research only; not tested against this profile)
+## Candidate shortlist (research only; not external test submissions)
 
 | Candidate | Public project | Draft 2020-12 evidence | Format assertion considerations | Priority / status |
 |---|---|---|---|---|
 | Hyperjump JSON Schema | https://github.com/hyperjump-io/json-schema | Project documents Draft 2020-12 support | Load `@hyperjump/json-schema/formats` and explicitly enable format validation with `setShouldValidateFormat(true)`; verify URI format behavior in the pilot | First — invitation published; awaiting response |
-| JSONSchemer (Ruby) | https://github.com/davishmcclurg/json_schemer | Project documentation and release metadata list Draft 2020-12 | Confirm exact release behavior for URI format assertion and record the configuration used | Second — research complete; invitation not sent |
-| SchemaSafe | https://github.com/ExodusOSS/schemasafe | Project documents Draft 2020-12 support | URI format may require explicit custom-format configuration; do not assume default format behavior | Third — research complete; invitation not sent |
+| JSONSchemer (Ruby) | https://github.com/davishmcclurg/json_schemer | Project documentation and release metadata list Draft 2020-12 | `format: true` enables format validation; this repository's internal runner passed all seven vectors | Second — internal cross-check passed; external invitation not sent |
+| SchemaSafe | https://github.com/ExodusOSS/schemasafe | Project documents Draft 2020-12 support | URI format may require explicit custom-format configuration; do not assume default format behavior | Third — research candidate; not tested against this profile |
 
 These candidates are not endorsements. A support statement for a dialect does not prove that every profile keyword, format assertion, or test vector behaves as required.
 
 ## Acceptance protocol
 
-1. Use the exact schema and seven vectors from the current PR head linked below.
+1. Use the exact schema and seven vectors from the current PR head.
 2. Confirm Draft 2020-12 is selected explicitly.
 3. Enable URI format assertion; annotation-only format handling is insufficient for this profile.
 4. Record exact validator version, runtime version, operating system (optional), tested commit SHA, and command/configuration.
@@ -29,13 +29,13 @@ These candidates are not endorsements. A support statement for a dialect does no
 7. Disclose unsupported features, deviations, and any custom configuration.
 8. Do not submit credentials, customer data, or confidential implementation details.
 
-A result is eligible for the evidence register only after maintainers can reproduce or independently inspect the complete report. A project merely listed here is not evidence.
+A result is eligible for the evidence register only after maintainers can reproduce or independently inspect the complete report. A project merely listed here or an internal runner is not an external report.
 
 ## Outreach log
 
 | Date (UTC) | Project | Channel | Reference | Status |
 |---|---|---|---|---|
-| 2026-12-28 | Hyperjump JSON Schema | Public GitHub Discussion, General | https://github.com/hyperjump-io/json-schema/discussions/216 | Published by `OnE-XQ-Plus-open`; awaiting maintainer response; no reply visible at last check |
+| 2026-12-28 | Hyperjump JSON Schema | Public GitHub Discussion, General | https://github.com/hyperjump-io/json-schema/discussions/216 | Published by `OnE-XQ-Plus-open`; awaiting maintainer response; no reply recorded in repository at last check |
 
 The invitation asks for an optional independent run of all seven vectors. Publication of an invitation is not a response, test execution, endorsement, or compatibility evidence.
 
@@ -64,8 +64,10 @@ The invitation asks for an optional independent run of all seven vectors. Public
 
 ## Current known evidence
 
-- Internal Python reference runner: 14 automated tests passed in R1.3.4 CI.
-- Internal Ajv cross-validator: seven of seven vectors passed in R1.3.4 CI.
+- Internal Python reference tests: 14/14 passed in R1.3.6 PR Run #29.
+- Internal Ajv cross-validator: 7/7 vectors passed in R1.3.6 PR Run #14.
+- Internal JSONSchemer cross-validator: 7/7 vectors passed in R1.3.6 push Run #3 and PR Run #4, using JSONSchemer 2.5.0 and Ruby 3.3.14. All schema/vector Git blob SHA checks matched; URI format assertion was enabled.
+- The initial JSONSchemer workflow attempt failed before validator installation because Ruby 3.3.6 was unavailable on the Ubuntu 26.04 runner. The workflow was corrected to Ruby 3.3.14, and both subsequent push and PR runs passed.
 - External outreach: one invitation published to Hyperjump Discussion #216; no maintainer response/report recorded at last check.
 - External implementation reports received: none.
 - External interoperability claim: not established.
@@ -78,3 +80,4 @@ The invitation asks for an optional independent run of all seven vectors. Public
 - JSONSchemer: https://github.com/davishmcclurg/json_schemer
 - SchemaSafe: https://github.com/ExodusOSS/schemasafe
 - Public pilot issue: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/issues/2
+- Hyperjump invitation: https://github.com/hyperjump-io/json-schema/discussions/216
