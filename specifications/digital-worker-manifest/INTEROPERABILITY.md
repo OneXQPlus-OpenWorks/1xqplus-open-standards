@@ -1,13 +1,13 @@
 # Digital Worker Manifest — Interoperability Evidence
 
-**Status:** Internal cross-validator check added; external independent submission pending  
+**Status:** Three internal validator paths pass; external independent submission pending  
 **Applies to:** Experimental manifest profile 0.1.0
 
 ## Purpose
 
-This record tracks whether implementations maintained independently can interpret the same schema and produce the expected results for the published test vectors.
+This record tracks whether implementations can interpret the same schema and produce the expected results for the published test vectors.
 
-The Python helper in this repository is the reference implementation. A second command, wrapper, or port maintained in this same repository does not by itself qualify as an independently submitted implementation report.
+The Python helper in this repository is the reference implementation. Ajv and JSONSchemer are independently maintained validator packages, but their runners and CI orchestration are maintained in this repository. Their successful runs are internal cross-validator evidence, not external maintainer submissions.
 
 ## Published pilot package
 
@@ -42,19 +42,21 @@ The implementation must validate against the published schema rather than reimpl
 
 ## Evidence register
 
-| Implementation | Maintainer/project independence | Version and runtime | Vector results | Evidence | Status |
-|---|---|---|---|---|---|
-| Repository Python reference helper | Same repository | Python 3.12; jsonschema 4.23.0 with format-nongpl extra | 14/14 automated tests pass | GitHub Actions Runs #20 (push) and #21 (pull_request) on commit `f9b9daf2e404d005a23108c1d31794df998d3592` | Reference only |
-| Ajv cross-validator workflow | Validator maintained externally; test harness and orchestration are in this repository | Ajv 8.21.0; ajv-formats 3.0.1; Node.js 22.24.0 | 7/7 vectors pass; all schema/vector blob SHA checks match; URI format negative vector rejected | GitHub Actions Runs #5 (push) and #6 (pull_request) on commit `f9b9daf2e404d005a23108c1d31794df998d3592`; [push run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52319585032); [PR run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52319594521) | Internal cross-check only; not an external submission |
-| External implementation report #1 | Not yet submitted | — | — | — | Pending |
-| External implementation report #2 | Not yet submitted | — | — | — | Optional |
+| Implementation path | Validator/runtime | Results | Evidence | Classification |
+|---|---|---|---|---|
+| Python reference helper | jsonschema 4.23.0 with format-nongpl; Python 3.12 | 14/14 automated tests passed | R1.3.6 PR Run #29; [run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52324895662) | Internal reference implementation |
+| Ajv cross-validator | Ajv 8.21.0; ajv-formats 3.0.1; Node.js 22 | 7/7 vectors passed; schema/vector blob SHA checks matched; invalid URI rejected | R1.3.6 PR Run #14; [run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52324895724) | Internal cross-validator only |
+| JSONSchemer cross-validator | JSONSchemer 2.5.0; Ruby 3.3.14 | 7/7 vectors passed; schema/vector blob SHA checks matched; invalid URI rejected | R1.3.6 push Run #3 [run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52324886972) and PR Run #4 [run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52324895679) | Internal cross-validator only |
+| External implementation report #1 | Not yet submitted | — | — | Pending |
+| External implementation report #2 | Not yet submitted | — | — | Optional |
 
 ## Validator notes
 
 - Ajv supports Draft 2020-12 through its dedicated 2020 implementation entry point. URI format assertion is supplied by the separately version-pinned `ajv-formats` plugin.
-- The repository workflow is an internal cross-validator check using an independently maintained validator package. Runs #5 and #6 each passed all seven vectors, confirmed every published schema/vector Git blob SHA, and rejected the invalid URI vector. This is useful corroborating evidence, but it is not a report submitted by an external project maintainer and does not satisfy the external-submission criterion.
+- JSONSchemer 2.5.0 supports Draft 2020-12 and exposes an explicit `format: true` option. The internal runner selects `JSONSchemer.draft202012`, enables format validation, and checks the exact Git blob SHAs before classifying each vector.
+- The three successful paths provide useful internal corroboration across Python, JavaScript, and Ruby validator ecosystems. However, the Ajv and JSONSchemer runners were authored and executed by this repository's maintainers/CI; neither is an external submission from those projects.
 - Bowtie is a meta-validator for coordinating implementations; it is not itself a validator implementation.
 
 ## Current conclusion
 
-Cross-implementation interoperability has **not** yet been demonstrated through an external independent submission. The internal Ajv cross-check is supplementary evidence only. The draft must not be described as stable, certified, or externally interoperable until a separately maintained implementation submits a complete report and maintainers review all results.
+The seven-vector package currently passes through three internal validator paths: Python reference tests, Ajv, and JSONSchemer. This does **not** establish external independent interoperability. No separately maintained project has submitted a completed report or endorsement. The draft must not be described as stable, certified, or externally interoperable until an external implementation submits a complete report and maintainers review all results.
