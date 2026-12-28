@@ -1,7 +1,6 @@
 name: Independent implementation report
 description: Submit reproducible Digital Worker Manifest 0.1.0 validation results from an independently maintained implementation.
 title: "Interop report: [validator/project] — Digital Worker Manifest 0.1.0"
-labels: ["interop-evidence"]
 body:
   - type: markdown
     attributes:
