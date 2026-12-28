@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  validate:
+  jsonschemer-cross-validator:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
