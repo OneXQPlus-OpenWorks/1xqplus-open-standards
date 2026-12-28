@@ -1,0 +1,17 @@
+{
+  "manifestVersion": "0.1.0",
+  "workerId": "urn:example:workers:invalid-extension",
+  "name": "Invalid Extension Worker",
+  "description": "Intentionally uses an extension key without a namespace separator.",
+  "issuer": {
+    "name": "Example Organization",
+    "identifier": "https://example.org"
+  },
+  "interfaces": [],
+  "capabilities": [],
+  "extensions": {
+    "custom": {
+      "enabled": true
+    }
+  }
+}
