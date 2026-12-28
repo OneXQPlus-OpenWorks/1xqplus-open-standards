@@ -1,13 +1,13 @@
 # Digital Worker Manifest — Interoperability Evidence
 
-**Status:** Independent implementation pilot open; external evidence pending  
+**Status:** Internal cross-validator check added; external independent submission pending  
 **Applies to:** Experimental manifest profile 0.1.0
 
 ## Purpose
 
 This record tracks whether implementations maintained independently can interpret the same schema and produce the expected results for the published test vectors.
 
-The Python helper in this repository is the reference implementation. A second command, wrapper, or port maintained in this same repository does not by itself qualify as an independently maintained implementation.
+The Python helper in this repository is the reference implementation. A second command, wrapper, or port maintained in this same repository does not by itself qualify as an independently submitted implementation report.
 
 ## Published pilot package
 
@@ -17,7 +17,7 @@ The Python helper in this repository is the reference implementation. A second c
 - Seven vectors: two positive and five negative.
 - Exact schema and vector Git blob SHAs are recorded in the catalogue.
 
-## Minimum evidence for an independent implementation
+## Minimum evidence for an external independent implementation
 
 A submission must identify:
 
@@ -44,17 +44,17 @@ The implementation must validate against the published schema rather than reimpl
 
 | Implementation | Maintainer/project independence | Version and runtime | Vector results | Evidence | Status |
 |---|---|---|---|---|---|
-| Repository Python reference helper | Same repository | Python 3.12; jsonschema 4.23.0 with format-nongpl extra | 13/13 repository tests pass | GitHub Actions Runs #12 and #13 on commit `940002a56bbbdf513e8ce8c4664861854ea846da` | Reference only |
-| Independent implementation #2 | Not yet submitted | — | — | — | Pending |
-| Independent implementation #3 | Not yet submitted | — | — | — | Optional |
+| Repository Python reference helper | Same repository | Python 3.12; jsonschema 4.23.0 with format-nongpl extra | 14/14 automated tests pass | GitHub Actions Runs #14 and #15 on commit `a45d64c5ab2dbc90fa42173f00509453d8cc9394` | Reference only |
+| Ajv cross-validator workflow | Validator maintained externally; test harness and orchestration are in this repository | Ajv 8.21.0; ajv-formats 3.0.1; Node.js 22 | Seven-vector run pending | [Ajv cross-validator workflow](../../../../.github/workflows/ajv-manifest-conformance.yml); [runner](../../../../tools/ajv-manifest-conformance.mjs) | Internal cross-check only; not an external submission |
+| External implementation report #1 | Not yet submitted | — | — | — | Pending |
+| External implementation report #2 | Not yet submitted | — | — | — | Optional |
 
-## Candidate tools (not yet tested for this profile)
+## Validator notes
 
-- Ajv (JavaScript/TypeScript): candidate independent validator; URI format assertion must be enabled.
-- Bowtie: external meta-validator for coordinating implementations; not itself a validator implementation.
-
-Candidate status is not evidence. No maintainer of these projects has endorsed or submitted results for this draft.
+- Ajv supports Draft 2020-12 through its dedicated 2020 implementation entry point. URI format assertion is supplied by the separately version-pinned `ajv-formats` plugin.
+- The repository workflow is an internal cross-validator check using an independently maintained validator package. It is useful corroborating evidence, but it is not a report submitted by an external project maintainer and does not satisfy the external-submission criterion.
+- Bowtie is a meta-validator for coordinating implementations; it is not itself a validator implementation.
 
 ## Current conclusion
 
-Cross-implementation interoperability has **not** yet been demonstrated. The pilot package is prepared, but the draft must not be described as stable, certified, or interoperable across independent implementations until at least one separately maintained implementation submits a complete report and maintainers review all results.
+Cross-implementation interoperability has **not** yet been demonstrated through an external independent submission. The internal Ajv cross-check is supplementary evidence only. The draft must not be described as stable, certified, or externally interoperable until a separately maintained implementation submits a complete report and maintainers review all results.
