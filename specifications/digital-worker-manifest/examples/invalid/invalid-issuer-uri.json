@@ -1,0 +1,12 @@
+{
+  "manifestVersion": "0.1.0",
+  "workerId": "urn:example:workers:invalid-uri",
+  "name": "Invalid URI Example",
+  "description": "Intentionally invalid issuer URI for negative conformance testing.",
+  "issuer": {
+    "name": "Example Organization",
+    "identifier": "not-a-uri"
+  },
+  "interfaces": [],
+  "capabilities": []
+}

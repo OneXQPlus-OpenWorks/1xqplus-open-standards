@@ -2,6 +2,7 @@ import copy
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -63,6 +64,11 @@ class DigitalWorkerManifestSchemaTests(unittest.TestCase):
         document["unexpected"] = True
         self.assertNotEqual(list(self.validator.iter_errors(document)), [])
 
+    def test_uri_format_is_enforced(self):
+        document = json.loads((INVALID_DIR / "invalid-issuer-uri.json").read_text(encoding="utf-8"))
+        errors = list(self.validator.iter_errors(document))
+        self.assertTrue(any(error.validator == "format" for error in errors))
+
     def test_conformance_runner_accepts_valid_manifest(self):
         path = VALID_DIR / "minimal.json"
         result = subprocess.run(
@@ -83,6 +89,16 @@ class DigitalWorkerManifestSchemaTests(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertFalse(report["results"][0]["valid"])
 
+    def test_conformance_runner_rejects_invalid_uri_format(self):
+        path = INVALID_DIR / "invalid-issuer-uri.json"
+        result = subprocess.run(
+            [sys.executable, str(RUNNER), str(path)],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 1, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertFalse(report["results"][0]["valid"])
+
     def test_conformance_runner_accepts_multiple_valid_manifests(self):
         paths = sorted(VALID_DIR.glob("*.json"))
         result = subprocess.run(
@@ -93,6 +109,20 @@ class DigitalWorkerManifestSchemaTests(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertEqual(len(report["results"]), len(paths))
         self.assertTrue(all(item["valid"] for item in report["results"]))
+
+    def test_conformance_runner_returns_two_for_invalid_schema(self):
+        with tempfile.TemporaryDirectory() as directory:
+            schema_path = Path(directory) / "invalid-schema.json"
+            schema_path.write_text(json.dumps({"type": "not-a-json-schema-type"}), encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(RUNNER), str(VALID_DIR / "minimal.json"),
+                 "--schema", str(schema_path)],
+                cwd=ROOT, capture_output=True, text=True, check=False,
+            )
+        self.assertEqual(result.returncode, 2, result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["status"], "error")
+        self.assertEqual(report["kind"], "schema")
 
 
 if __name__ == "__main__":

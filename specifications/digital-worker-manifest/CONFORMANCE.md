@@ -19,6 +19,9 @@ It does not verify issuer identity, signatures, capability truthfulness, runtime
 | `examples/invalid/unknown-interface-direction.json` | Fail | Unsupported interface direction |
 | `examples/invalid/unsupported-manifest-version.json` | Fail | Exact version mismatch |
 | `examples/invalid/unqualified-extension-key.json` | Fail | Extension key lacks namespace |
+| `examples/invalid/invalid-issuer-uri.json` | Fail | URI format constraint is violated |
+
+The automated suite also checks the runner's documented exit code for an invalid schema.
 
 ## Run the conformance helper
 
@@ -41,4 +44,4 @@ A successful invocation exits with code 0. Invalid input exits with code 1. An i
 
 ## Independent implementation requirement
 
-The helper is a reference implementation, not proof of interoperability. A stable conformance programme requires independent implementations maintained by separate projects and comparison of their results against the same test vectors.
+The helper is a reference implementation, not proof of interoperability. A stable conformance programme requires independent implementations maintained by separate projects and comparison of their results against the same test vectors. See [INTEROPERABILITY.md](INTEROPERABILITY.md) for the evidence requirements and current status.
