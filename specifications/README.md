@@ -4,7 +4,7 @@ This directory contains proposals for open, interoperable interfaces and convent
 
 ## Current proposals
 
-| Specification | Draft document | Initial status | Purpose |
+| Specification | Status | Purpose |
 |---|---|---|
 | [Digital Worker Manifest](digital-worker-manifest/README.md) · [Draft specification](digital-worker-manifest/SPEC.md) | Draft | Portable description of a digital worker and its declared operating boundaries |
 | [Agent Capability Contract](agent-capability-contract/README.md) · [Draft specification](agent-capability-contract/SPEC.md) | Draft | Machine-readable declaration of agent capabilities and constraints |
