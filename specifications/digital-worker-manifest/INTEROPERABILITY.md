@@ -62,3 +62,18 @@ All six latest CI runs below were verified on PR head `868574b33af408c8c2d7220f8
 ## Current conclusion
 
 The seven-vector package currently passes through three internal validator paths: Python reference tests, Ajv, and JSONSchemer. This does **not** establish external independent interoperability. No separately maintained project has submitted a completed report or endorsement. The draft must not be described as stable, certified, or externally interoperable until an external implementation submits a complete report and maintainers review all results.
+
+
+## Latest verification — PR head 79d2fd4fe3f2a7640203ae7216cd921d7cdcda49
+
+Six fresh GitHub Actions runs completed successfully on the current head:
+
+| Implementation path | Push | Pull request | Verified step |
+|---|---|---|---|
+| Python reference | [Run #38](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328764457) | [Run #39](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328778543) | Schema, test-vector and conformance-runner tests |
+| Ajv | [Run #23](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328764576) | [Run #24](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328778748) | Seven-vector cross-validator |
+| JSONSchemer | [Run #13](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328765386) | [Run #14](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328778649) | Seven-vector cross-validator |
+
+All six jobs completed with conclusion `success`; the corresponding validation steps completed successfully. These are internal repository CI runs, not external implementation submissions.
+
+Hyperjump Discussion #216 was checked live on 28 December 2026 and showed zero replies. No external report, endorsement, or independently reproduced implementation is recorded. External interoperability remains unproven.
