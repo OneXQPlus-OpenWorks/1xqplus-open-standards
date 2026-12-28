@@ -90,3 +90,22 @@ Verified on PR head `868574b33af408c8c2d7220f887dc93bf2900cc4`:
 - SchemaSafe: https://github.com/ExodusOSS/schemasafe
 - Public pilot issue: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/issues/2
 - Hyperjump invitation: https://github.com/hyperjump-io/json-schema/discussions/216
+
+
+## Latest verification — PR head 79d2fd4 (28 December 2026)
+
+A fresh inspection of the current PR head found six successful workflow runs:
+
+- Python reference validator: push Run #38 and pull_request Run #39. The schema, test-vector, and conformance-runner test step succeeded in both jobs.
+- Ajv cross-validator: push Run #23 and pull_request Run #24. The seven-vector cross-validator step succeeded in both jobs.
+- JSONSchemer cross-validator: push Run #13 and pull_request Run #14. The seven-vector cross-validator step succeeded in both jobs.
+
+Run links:
+- Python push: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328764457
+- Python pull_request: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328778543
+- Ajv push: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328764576
+- Ajv pull_request: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328778748
+- JSONSchemer push: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328765386
+- JSONSchemer pull_request: https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52328778649
+
+These are internal CI checks. They do not count as an external report or independent reproduction. Hyperjump Discussion #216 still has zero replies.
