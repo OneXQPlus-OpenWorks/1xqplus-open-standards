@@ -44,15 +44,15 @@ The implementation must validate against the published schema rather than reimpl
 
 | Implementation | Maintainer/project independence | Version and runtime | Vector results | Evidence | Status |
 |---|---|---|---|---|---|
-| Repository Python reference helper | Same repository | Python 3.12; jsonschema 4.23.0 with format-nongpl extra | 14/14 automated tests pass | GitHub Actions Runs #14 and #15 on commit `a45d64c5ab2dbc90fa42173f00509453d8cc9394` | Reference only |
-| Ajv cross-validator workflow | Validator maintained externally; test harness and orchestration are in this repository | Ajv 8.21.0; ajv-formats 3.0.1; Node.js 22 | Seven-vector run pending | [Ajv cross-validator workflow](../../.github/workflows/ajv-manifest-conformance.yml); [runner](../../tools/ajv-manifest-conformance.mjs) | Internal cross-check only; not an external submission |
+| Repository Python reference helper | Same repository | Python 3.12; jsonschema 4.23.0 with format-nongpl extra | 14/14 automated tests pass | GitHub Actions Runs #20 (push) and #21 (pull_request) on commit `f9b9daf2e404d005a23108c1d31794df998d3592` | Reference only |
+| Ajv cross-validator workflow | Validator maintained externally; test harness and orchestration are in this repository | Ajv 8.21.0; ajv-formats 3.0.1; Node.js 22.24.0 | 7/7 vectors pass; all schema/vector blob SHA checks match; URI format negative vector rejected | GitHub Actions Runs #5 (push) and #6 (pull_request) on commit `f9b9daf2e404d005a23108c1d31794df998d3592`; [push run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52319585032); [PR run](https://github.com/OneXQPlus-OpenWorks/1xqplus-open-standards/actions/runs/52319594521) | Internal cross-check only; not an external submission |
 | External implementation report #1 | Not yet submitted | — | — | — | Pending |
 | External implementation report #2 | Not yet submitted | — | — | — | Optional |
 
 ## Validator notes
 
 - Ajv supports Draft 2020-12 through its dedicated 2020 implementation entry point. URI format assertion is supplied by the separately version-pinned `ajv-formats` plugin.
-- The repository workflow is an internal cross-validator check using an independently maintained validator package. It is useful corroborating evidence, but it is not a report submitted by an external project maintainer and does not satisfy the external-submission criterion.
+- The repository workflow is an internal cross-validator check using an independently maintained validator package. Runs #5 and #6 each passed all seven vectors, confirmed every published schema/vector Git blob SHA, and rejected the invalid URI vector. This is useful corroborating evidence, but it is not a report submitted by an external project maintainer and does not satisfy the external-submission criterion.
 - Bowtie is a meta-validator for coordinating implementations; it is not itself a validator implementation.
 
 ## Current conclusion
