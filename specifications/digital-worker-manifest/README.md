@@ -9,14 +9,17 @@ This proposal defines a portable manifest format for describing a digital worker
 
 - [Specification](SPEC.md)
 - [JSON Schema](schema/manifest.schema.json)
-- [Conformance profile and test vectors](CONFORMANCE.md)
+- [Conformance profile](CONFORMANCE.md)
 - [Compatibility policy](COMPATIBILITY.md)
+- [Independent implementation guide](IMPLEMENTATION-GUIDE.md)
 - [Interoperability evidence register](INTEROPERABILITY.md)
 
-## Examples
+## Test vectors and reports
 
-- Valid: `examples/valid/`
-- Invalid: `examples/invalid/`
+- Machine-readable catalogue: [conformance/0.1.0/test-vectors.json](conformance/0.1.0/test-vectors.json)
+- Report template: [conformance/0.1.0/implementation-report-template.json](conformance/0.1.0/implementation-report-template.json)
+- Valid examples: `examples/valid/`
+- Invalid examples: `examples/invalid/`
 
 ## Important limitations
 

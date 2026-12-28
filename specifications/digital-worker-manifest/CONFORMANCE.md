@@ -11,6 +11,8 @@ It does not verify issuer identity, signatures, capability truthfulness, runtime
 
 ## Test-vector catalogue
 
+The authoritative machine-readable catalogue is [conformance/0.1.0/test-vectors.json](conformance/0.1.0/test-vectors.json). It records seven vectors, expected results, and Git blob SHAs so independent testers can identify the exact files used.
+
 | Vector | Expected result | Purpose |
 |---|---|---|
 | `examples/valid/minimal.json` | Pass | Minimum required fields |
@@ -21,9 +23,9 @@ It does not verify issuer identity, signatures, capability truthfulness, runtime
 | `examples/invalid/unqualified-extension-key.json` | Fail | Extension key lacks namespace |
 | `examples/invalid/invalid-issuer-uri.json` | Fail | URI format constraint is violated |
 
-The automated suite also checks the runner's documented exit code for an invalid schema.
+The automated suite also checks the runner's documented exit code for an invalid schema and verifies the catalogue against the example files.
 
-## Run the conformance helper
+## Run the Python reference helper
 
 Requires Python 3.12+ and `jsonschema[format-nongpl]==4.23.0`. The optional format validators are required because JSON Schema's `format` keyword is not fully enforced when the corresponding checker dependency is absent.
 
@@ -42,6 +44,8 @@ python tools/manifest-conformance.py specifications/digital-worker-manifest/exam
 
 A successful invocation exits with code 0. Invalid input exits with code 1. An invalid schema exits with code 2. Output is JSON so other tools can consume it.
 
-## Independent implementation requirement
+## Independent implementation pilot
 
-The helper is a reference implementation, not proof of interoperability. A stable conformance programme requires independent implementations maintained by separate projects and comparison of their results against the same test vectors. See [INTEROPERABILITY.md](INTEROPERABILITY.md) for the evidence requirements and current status.
+External implementers should follow [IMPLEMENTATION-GUIDE.md](IMPLEMENTATION-GUIDE.md) and submit a completed [report template](conformance/0.1.0/implementation-report-template.json). The guide describes candidate validators, expected test procedure, and evidence requirements.
+
+The helper is a reference implementation, not proof of interoperability. See [INTEROPERABILITY.md](INTEROPERABILITY.md) for the evidence register and current status.

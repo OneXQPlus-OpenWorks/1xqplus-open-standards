@@ -14,6 +14,7 @@ SCHEMA_PATH = ROOT / "specifications/digital-worker-manifest/schema/manifest.sch
 VALID_DIR = ROOT / "specifications/digital-worker-manifest/examples/valid"
 INVALID_DIR = ROOT / "specifications/digital-worker-manifest/examples/invalid"
 RUNNER = ROOT / "tools/manifest-conformance.py"
+VECTOR_CATALOG = ROOT / "specifications/digital-worker-manifest/conformance/0.1.0/test-vectors.json"
 
 
 class DigitalWorkerManifestSchemaTests(unittest.TestCase):
@@ -123,6 +124,23 @@ class DigitalWorkerManifestSchemaTests(unittest.TestCase):
         report = json.loads(result.stdout)
         self.assertEqual(report["status"], "error")
         self.assertEqual(report["kind"], "schema")
+
+    def test_machine_readable_catalogue_matches_all_examples(self):
+        catalogue = json.loads(VECTOR_CATALOG.read_text(encoding="utf-8"))
+        self.assertEqual(catalogue["profileVersion"], "0.1.0")
+        self.assertEqual(catalogue["schema"]["path"], str(SCHEMA_PATH.relative_to(ROOT)).replace("\\", "/"))
+        vectors = catalogue["vectors"]
+        self.assertEqual(len(vectors), 7)
+        self.assertEqual(len({item["id"] for item in vectors}), len(vectors))
+        catalogued_paths = {item["path"] for item in vectors}
+        actual_paths = {
+            str(path.relative_to(ROOT)).replace("\\", "/")
+            for directory in (VALID_DIR, INVALID_DIR)
+            for path in directory.glob("*.json")
+        }
+        self.assertEqual(catalogued_paths, actual_paths)
+        for item in vectors:
+            self.assertEqual(item["expectedValid"], "/valid/" in item["path"])
 
 
 if __name__ == "__main__":

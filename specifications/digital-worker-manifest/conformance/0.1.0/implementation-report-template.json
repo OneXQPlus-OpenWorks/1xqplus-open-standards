@@ -1,0 +1,84 @@
+{
+  "reportVersion": "1.0",
+  "profileVersion": "0.1.0",
+  "project": {
+    "name": "",
+    "repository": "",
+    "maintainer": ""
+  },
+  "implementation": {
+    "language": "",
+    "runtimeVersion": "",
+    "validator": "",
+    "validatorVersion": "",
+    "command": ""
+  },
+  "schema": {
+    "path": "specifications/digital-worker-manifest/schema/manifest.schema.json",
+    "gitBlobSha": "288ade9d06f2bf34c86a7d51eba64a37f0155624",
+    "dialect": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "environment": {
+    "os": "",
+    "architecture": "",
+    "executionDate": ""
+  },
+  "results": [
+    {
+      "vectorId": "DWM-VALID-001",
+      "expectedValid": true,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-VALID-002",
+      "expectedValid": true,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-INVALID-001",
+      "expectedValid": false,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-INVALID-002",
+      "expectedValid": false,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-INVALID-003",
+      "expectedValid": false,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-INVALID-004",
+      "expectedValid": false,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-INVALID-005",
+      "expectedValid": false,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    }
+  ],
+  "evidence": {
+    "ciUrl": "",
+    "logUrl": "",
+    "reportCommit": ""
+  },
+  "limitations": [],
+  "attestation": "The report records observed test results only. It does not claim certification, security assurance, or endorsement."
+}
