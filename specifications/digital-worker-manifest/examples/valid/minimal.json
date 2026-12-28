@@ -1,0 +1,12 @@
+{
+  "manifestVersion": "0.1.0",
+  "workerId": "urn:example:workers:document-classifier",
+  "name": "Document Classifier",
+  "description": "Classifies documents supplied by an authorized caller.",
+  "issuer": {
+    "name": "Example Organization",
+    "identifier": "https://example.org"
+  },
+  "interfaces": [],
+  "capabilities": []
+}
