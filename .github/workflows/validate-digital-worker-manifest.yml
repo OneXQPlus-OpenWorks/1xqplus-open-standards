@@ -7,6 +7,14 @@ on:
       - "tests/test_digital_worker_manifest.py"
       - "tools/manifest-conformance.py"
       - ".github/workflows/validate-digital-worker-manifest.yml"
+  push:
+    branches:
+      - "foundation/r1-public-repository-foundation"
+    paths:
+      - "specifications/digital-worker-manifest/**"
+      - "tests/test_digital_worker_manifest.py"
+      - "tools/manifest-conformance.py"
+      - ".github/workflows/validate-digital-worker-manifest.yml"
   workflow_dispatch:
 
 permissions:
