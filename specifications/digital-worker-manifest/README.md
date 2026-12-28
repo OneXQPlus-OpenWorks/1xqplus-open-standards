@@ -16,13 +16,27 @@ Define a portable, machine-readable way to describe a digital worker, including 
 - Required runtime or protocol compatibility declarations.
 - Links to applicable policy and security documentation.
 
-## Validation materials
+## Validation and conformance materials
 
 - [Draft specification](SPEC.md)
 - [Experimental JSON Schema](schema/manifest.schema.json)
+- [Compatibility policy](COMPATIBILITY.md)
+- [Conformance profile and test-vector catalogue](CONFORMANCE.md)
 - [Valid examples](examples/valid/)
 - [Invalid examples](examples/invalid/)
-- [Automated schema tests](../../../tests/test_digital_worker_manifest.py)
+- [Automated tests](../../../tests/test_digital_worker_manifest.py)
+- [Portable conformance runner](../../../tools/manifest-conformance.py)
+
+### Quick start
+
+Requires Python 3.12+ and `jsonschema==4.23.0`.
+
+```sh
+python -m pip install "jsonschema==4.23.0"
+python tools/manifest-conformance.py specifications/digital-worker-manifest/examples/valid/minimal.json
+```
+
+The runner accepts multiple JSON files. Exit code 0 means all inputs passed structural validation; 1 means one or more inputs are invalid; 2 means the schema could not be loaded or validated.
 
 The schema and tests are experimental aids for the 0.1.0 draft. They are not a stable or normative conformance target. A passing validation does not establish trust, safety, identity, or authorization.
 
