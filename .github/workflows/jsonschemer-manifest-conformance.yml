@@ -33,7 +33,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.6"
+          ruby-version: "3.3.14"
 
       - name: Install pinned JSONSchemer validator
         run: gem install json_schemer -v 2.5.0 --no-document
