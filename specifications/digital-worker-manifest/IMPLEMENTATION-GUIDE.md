@@ -27,15 +27,28 @@ Other independently maintained Draft 2020-12 implementations are welcome.
 
 ## Required procedure
 
-1. Record the exact commit SHA used.
+1. Record the exact repository commit SHA used in `testedCommit`.
 2. Load the schema file identified by the vector catalogue.
 3. Enable Draft 2020-12 and URI format assertion. Do not disable format checks.
 4. Validate every vector in the catalogue without modifying the schema or instance.
 5. Compare each actual validity result with `expectedValid`.
-6. Save the machine-readable report using [implementation-report-template.json](implementation-report-template.json).
+6. Save the machine-readable report using [implementation-report-template.json](conformance/0.1.0/implementation-report-template.json).
 7. Include a public CI run or reproducible execution log and disclose validator/runtime versions and limitations.
+8. Keep the schema blob SHA, vector-catalogue blob SHA, and each individual vector blob SHA in the report unchanged from the tested commit.
 
 A vector passes when `actualValid` equals `expectedValid`. All seven vectors must pass for a clean pilot result.
+
+## Report fields and reproducibility
+
+Report template version 1.1 records:
+- `testedCommit`: exact repository commit containing the tested schema and vectors.
+- `schema.gitBlobSha`: exact schema file identity.
+- `testVectorCatalogue.gitBlobSha`: exact catalogue file identity.
+- `results[].gitBlobSha`: exact identity of each tested vector file.
+- `validationSettings.dialect` and `validationSettings.formatAssertions.uri`: explicit dialect and URI-format assertion settings.
+- Validator/runtime versions, command/configuration, environment, CI/log evidence, and limitations.
+
+Do not change the recorded SHA values to match a different commit without revalidating the complete seven-vector set.
 
 ## Report submission
 
