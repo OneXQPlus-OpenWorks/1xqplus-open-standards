@@ -1,0 +1,11 @@
+{
+  "manifestVersion": "0.1.0",
+  "name": "Incomplete Worker",
+  "description": "Intentionally missing the required workerId field.",
+  "issuer": {
+    "name": "Example Organization",
+    "identifier": "https://example.org"
+  },
+  "interfaces": [],
+  "capabilities": []
+}

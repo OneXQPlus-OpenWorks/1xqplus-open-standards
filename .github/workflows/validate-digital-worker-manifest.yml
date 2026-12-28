@@ -1,0 +1,45 @@
+name: Validate Digital Worker Manifest
+
+on:
+  pull_request:
+    paths:
+      - "specifications/digital-worker-manifest/**"
+      - "tests/test_digital_worker_manifest.py"
+      - "tools/manifest-conformance.py"
+      - ".github/workflows/validate-digital-worker-manifest.yml"
+  push:
+    branches:
+      - "main"
+      - "foundation/r1-public-repository-foundation"
+    paths:
+      - "specifications/digital-worker-manifest/**"
+      - "tests/test_digital_worker_manifest.py"
+      - "tools/manifest-conformance.py"
+      - ".github/workflows/validate-digital-worker-manifest.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manifest-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned validator with non-GPL format validators
+        run: python -m pip install --disable-pip-version-check "jsonschema[format-nongpl]==4.23.0"
+
+      - name: Run schema, test-vector, and conformance-runner tests
+        run: python -m unittest discover -s tests -p "test_digital_worker_manifest.py" -v

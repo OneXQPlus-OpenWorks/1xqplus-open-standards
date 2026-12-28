@@ -1,0 +1,43 @@
+name: Experimental JSONSchemer Cross-Validator Check
+
+on:
+  pull_request:
+    paths:
+      - "specifications/digital-worker-manifest/**"
+      - "tools/jsonschemer-manifest-conformance.rb"
+      - ".github/workflows/jsonschemer-manifest-conformance.yml"
+  push:
+    branches:
+      - "main"
+      - "foundation/r1-public-repository-foundation"
+    paths:
+      - "specifications/digital-worker-manifest/**"
+      - "tools/jsonschemer-manifest-conformance.rb"
+      - ".github/workflows/jsonschemer-manifest-conformance.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jsonschemer-manifest-conformance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  jsonschemer-cross-validator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.14"
+
+      - name: Install pinned JSONSchemer validator
+        run: gem install json_schemer -v 2.5.0 --no-document
+
+      - name: Run seven-vector JSONSchemer cross-validator check
+        run: ruby tools/jsonschemer-manifest-conformance.rb

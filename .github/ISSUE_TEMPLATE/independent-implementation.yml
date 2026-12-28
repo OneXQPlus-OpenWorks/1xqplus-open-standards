@@ -1,0 +1,53 @@
+name: Independent implementation report
+description: Submit reproducible Digital Worker Manifest 0.1.0 validation results from an independently maintained implementation.
+title: "Interop report: [validator/project] — Digital Worker Manifest 0.1.0"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit evidence only for a validator maintained outside this repository. A wrapper or port maintained only here does not qualify as independent evidence. Do not include secrets or private data.
+  - type: input
+    id: project
+    attributes:
+      label: Independent project and repository URL
+      placeholder: https://github.com/owner/project
+    validations:
+      required: true
+  - type: input
+    id: validator
+    attributes:
+      label: Validator name and exact version
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Language and runtime version
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Tested repository commit SHA
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Expected and actual result for all seven vectors
+      description: Include all vector IDs, expectedValid, actualValid, and pass/fail.
+      placeholder: Paste the completed implementation-report-template.json contents or link to it.
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Public CI run or reproducible log URL
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Known limitations or deviations
+    validations:
+      required: true

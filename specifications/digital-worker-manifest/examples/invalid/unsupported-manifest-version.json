@@ -1,0 +1,12 @@
+{
+  "manifestVersion": "0.2.0",
+  "workerId": "urn:example:workers:unsupported-version",
+  "name": "Unsupported Version Worker",
+  "description": "Intentionally uses a manifest version not supported by this schema.",
+  "issuer": {
+    "name": "Example Organization",
+    "identifier": "https://example.org"
+  },
+  "interfaces": [],
+  "capabilities": []
+}

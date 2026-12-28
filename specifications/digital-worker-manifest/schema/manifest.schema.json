@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:one-xq-plus:open-standards:digital-worker-manifest:0.1.0",
+  "title": "Digital Worker Manifest",
+  "description": "Validation schema for the 0.1.0 public-review draft. This schema is experimental and is not a stable conformance target.",
+  "type": "object",
+  "required": ["manifestVersion", "workerId", "name", "description", "issuer", "interfaces", "capabilities"],
+  "properties": {
+    "manifestVersion": { "const": "0.1.0", "description": "Exact draft format version supported by this schema." },
+    "workerId": { "type": "string", "minLength": 1, "maxLength": 512, "description": "Stable identifier scoped by the issuer." },
+    "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "description": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "issuer": {
+      "type": "object",
+      "required": ["name", "identifier"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "identifier": { "type": "string", "format": "uri", "maxLength": 2048 }
+      },
+      "additionalProperties": false
+    },
+    "interfaces": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["name", "direction"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "direction": { "enum": ["input", "output"] },
+          "description": { "type": "string", "maxLength": 2000 },
+          "schema": { "type": "string", "format": "uri", "maxLength": 2048 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "format": "uri", "maxLength": 2048 },
+          "description": { "type": "string", "maxLength": 2000 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "type": "string", "minLength": 1, "maxLength": 1000 }
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "protocols": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 200 }, "maxItems": 100 },
+        "schemas": { "type": "array", "items": { "type": "string", "format": "uri", "maxLength": 2048 }, "maxItems": 100 }
+      },
+      "additionalProperties": false
+    },
+    "documentation": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri", "maxLength": 2048 },
+      "maxItems": 100
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Optional namespaced extension data. Extensions are untrusted and do not alter core authorization semantics.",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+$" },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

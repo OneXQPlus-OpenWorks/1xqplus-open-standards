@@ -1,0 +1,64 @@
+{
+  "profileVersion": "0.1.0",
+  "schema": {
+    "path": "specifications/digital-worker-manifest/schema/manifest.schema.json",
+    "gitBlobSha": "288ade9d06f2bf34c86a7d51eba64a37f0155624",
+    "dialect": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "resultSemantics": {
+    "valid": true,
+    "invalid": false,
+    "note": "A vector passes when the implementation's validity result equals expectedValid. URI format assertions must be enabled."
+  },
+  "vectors": [
+    {
+      "id": "DWM-VALID-001",
+      "path": "specifications/digital-worker-manifest/examples/valid/minimal.json",
+      "gitBlobSha": "202dce5bcbe1552ee22806331c7a2537779a0589",
+      "expectedValid": true,
+      "category": "minimal-valid"
+    },
+    {
+      "id": "DWM-VALID-002",
+      "path": "specifications/digital-worker-manifest/examples/valid/with-interfaces.json",
+      "gitBlobSha": "c2eb336de1f0a270167295853f24b7267db8f4f4",
+      "expectedValid": true,
+      "category": "interfaces-capabilities-extensions"
+    },
+    {
+      "id": "DWM-INVALID-001",
+      "path": "specifications/digital-worker-manifest/examples/invalid/missing-worker-id.json",
+      "gitBlobSha": "b71d04fb43ce949b2e9ed5e4b8f26bd7f3a5da5d",
+      "expectedValid": false,
+      "category": "required-property"
+    },
+    {
+      "id": "DWM-INVALID-002",
+      "path": "specifications/digital-worker-manifest/examples/invalid/unknown-interface-direction.json",
+      "gitBlobSha": "1e5813c4f89e281169c8e173dba14c1f9ddb70c6",
+      "expectedValid": false,
+      "category": "enum"
+    },
+    {
+      "id": "DWM-INVALID-003",
+      "path": "specifications/digital-worker-manifest/examples/invalid/unsupported-manifest-version.json",
+      "gitBlobSha": "e456db210dd24f19838e5244561b4e49d57d0bd7",
+      "expectedValid": false,
+      "category": "const-version"
+    },
+    {
+      "id": "DWM-INVALID-004",
+      "path": "specifications/digital-worker-manifest/examples/invalid/unqualified-extension-key.json",
+      "gitBlobSha": "6ab9279fa716b22439e88b99d5334405ed407342",
+      "expectedValid": false,
+      "category": "property-name-pattern"
+    },
+    {
+      "id": "DWM-INVALID-005",
+      "path": "specifications/digital-worker-manifest/examples/invalid/invalid-issuer-uri.json",
+      "gitBlobSha": "d0e5a9fca0cb17e57e7e2acedf3181d6d5c99951",
+      "expectedValid": false,
+      "category": "uri-format"
+    }
+  ]
+}

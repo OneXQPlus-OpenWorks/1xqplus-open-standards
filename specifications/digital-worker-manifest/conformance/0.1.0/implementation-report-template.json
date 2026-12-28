@@ -1,0 +1,103 @@
+{
+  "reportVersion": "1.1",
+  "profileVersion": "0.1.0",
+  "testedCommit": "",
+  "project": {
+    "name": "",
+    "repository": "",
+    "maintainer": ""
+  },
+  "implementation": {
+    "language": "",
+    "runtimeVersion": "",
+    "validator": "",
+    "validatorVersion": "",
+    "command": "",
+    "configuration": ""
+  },
+  "validationSettings": {
+    "dialect": "https://json-schema.org/draft/2020-12/schema",
+    "formatAssertions": {
+      "uri": true
+    }
+  },
+  "schema": {
+    "path": "specifications/digital-worker-manifest/schema/manifest.schema.json",
+    "gitBlobSha": "288ade9d06f2bf34c86a7d51eba64a37f0155624",
+    "dialect": "https://json-schema.org/draft/2020-12/schema"
+  },
+  "testVectorCatalogue": {
+    "path": "specifications/digital-worker-manifest/conformance/0.1.0/test-vectors.json",
+    "gitBlobSha": "2d30e9daf4983fe7faad62696570331c08593736"
+  },
+  "environment": {
+    "os": "",
+    "architecture": "",
+    "executionDate": ""
+  },
+  "results": [
+    {
+      "vectorId": "DWM-VALID-001",
+      "gitBlobSha": "202dce5bcbe1552ee22806331c7a2537779a0589",
+      "expectedValid": true,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-VALID-002",
+      "gitBlobSha": "c2eb336de1f0a270167295853f24b7267db8f4f4",
+      "expectedValid": true,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-INVALID-001",
+      "gitBlobSha": "b71d04fb43ce949b2e9ed5e4b8f26bd7f3a5da5d",
+      "expectedValid": false,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-INVALID-002",
+      "gitBlobSha": "1e5813c4f89e281169c8e173dba14c1f9ddb70c6",
+      "expectedValid": false,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-INVALID-003",
+      "gitBlobSha": "e456db210dd24f19838e5244561b4e49d57d0bd7",
+      "expectedValid": false,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-INVALID-004",
+      "gitBlobSha": "6ab9279fa716b22439e88b99d5334405ed407342",
+      "expectedValid": false,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    },
+    {
+      "vectorId": "DWM-INVALID-005",
+      "gitBlobSha": "d0e5a9fca0cb17e57e7e2acedf3181d6d5c99951",
+      "expectedValid": false,
+      "actualValid": null,
+      "passed": null,
+      "diagnostics": ""
+    }
+  ],
+  "evidence": {
+    "ciUrl": "",
+    "logUrl": "",
+    "reportCommit": ""
+  },
+  "limitations": [],
+  "attestation": "The report records observed test results only. It does not claim certification, security assurance, or endorsement."
+}

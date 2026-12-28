@@ -1,0 +1,43 @@
+name: Experimental Ajv Cross-Validator Check
+
+on:
+  pull_request:
+    paths:
+      - "specifications/digital-worker-manifest/**"
+      - "tools/ajv-manifest-conformance.mjs"
+      - ".github/workflows/ajv-manifest-conformance.yml"
+  push:
+    branches:
+      - "main"
+      - "foundation/r1-public-repository-foundation"
+    paths:
+      - "specifications/digital-worker-manifest/**"
+      - "tools/ajv-manifest-conformance.mjs"
+      - ".github/workflows/ajv-manifest-conformance.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ajv-manifest-conformance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ajv-cross-validator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned independent validator and URI format plugin
+        run: npm install --no-save --no-package-lock ajv@8.21.0 ajv-formats@3.0.1
+
+      - name: Run seven-vector Ajv cross-validator check
+        run: node tools/ajv-manifest-conformance.mjs

@@ -1,0 +1,17 @@
+{
+  "manifestVersion": "0.1.0",
+  "workerId": "urn:example:workers:invalid",
+  "name": "Invalid Worker",
+  "description": "Contains an unsupported interface direction.",
+  "issuer": {
+    "name": "Example Organization",
+    "identifier": "https://example.org"
+  },
+  "interfaces": [
+    {
+      "name": "payload",
+      "direction": "bidirectional"
+    }
+  ],
+  "capabilities": []
+}
