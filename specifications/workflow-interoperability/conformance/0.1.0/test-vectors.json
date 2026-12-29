@@ -1,0 +1,8 @@
+{
+ "profile":"workflow-interoperability","version":"0.1.0","schema":"../../schema/workflow.schema.json",
+ "vectors":[
+  {"id":"workflow-single-step-valid","expectedValid":true,"instance":{"workflowId":"org.example.document-review","version":"0.1.0","title":"Document review","steps":[{"stepId":"fetch","capabilityRef":"urn:example:capability:fetch","timeoutSeconds":60}]}},
+  {"id":"workflow-missing-step-id-invalid","expectedValid":false,"instance":{"workflowId":"org.example.document-review","version":"0.1.0","title":"Document review","steps":[{"capabilityRef":"urn:example:capability:fetch"}]}},
+  {"id":"workflow-unsafe-retry-invalid","expectedValid":false,"instance":{"workflowId":"org.example.document-review","version":"0.1.0","title":"Document review","steps":[{"stepId":"charge","capabilityRef":"urn:example:billing:charge","retry":{"maxAttempts":3,"idempotent":false}}]}}
+ ]
+}
