@@ -53,6 +53,22 @@ def contains_secret_key(value):
     return False
 
 
+def has_remote_refs(value):
+    stack = [value]
+    while stack:
+        node = stack.pop()
+        if isinstance(node, dict):
+            for key, child in node.items():
+                if key in ("$ref", "$dynamicRef") and isinstance(child, str):
+                    parts = urlsplit(child)
+                    if parts.scheme or parts.netloc:
+                        return True
+                stack.append(child)
+        elif isinstance(node, list):
+            stack.extend(node)
+    return False
+
+
 def has_only_local_refs(schema_path, schema):
     """Reject network-capable refs; resolve relative refs only inside the repo."""
     stack = [schema]
@@ -163,6 +179,22 @@ class ResourceBoundaryTests(unittest.TestCase):
         for path in schemas:
             schema = json.loads(path.read_text(encoding="utf-8"))
             self.assertTrue(has_only_local_refs(path, schema), f"unsafe or unresolved reference in {path}")
+
+    def test_embedded_tool_and_capability_schemas_do_not_use_remote_refs(self):
+        catalogues = list((ROOT / "specifications").rglob("test-vectors.json"))
+        for path in catalogues:
+            catalogue = json.loads(path.read_text(encoding="utf-8"))
+            for vector in catalogue.get("vectors", []):
+                self.assertFalse(
+                    has_remote_refs(vector.get("instance", {})),
+                    f"remote schema reference in {path}:{vector.get('id')}",
+                )
+
+    def test_published_manifest_examples_do_not_contain_secret_like_keys(self):
+        candidates = list((ROOT / "specifications/digital-worker-manifest").rglob("*.json"))
+        for path in candidates:
+            document = json.loads(path.read_text(encoding="utf-8"))
+            self.assertFalse(contains_secret_key(document), f"secret-like field in {path}")
 
 
 class WorkflowSemanticTests(unittest.TestCase):
