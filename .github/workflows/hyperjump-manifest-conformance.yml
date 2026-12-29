@@ -3,8 +3,9 @@ name: Experimental Hyperjump Cross-Validator Check
 on:
   pull_request:
     paths:
-      - "specifications/digital-worker-manifest/**"
+      - "specifications/**"
       - "tools/hyperjump-manifest-conformance.mjs"
+      - "tools/draft-profile-conformance.mjs"
       - ".github/workflows/hyperjump-manifest-conformance.yml"
   push:
     branches:
