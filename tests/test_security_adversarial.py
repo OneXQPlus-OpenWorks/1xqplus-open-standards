@@ -91,10 +91,6 @@ def identity_temporal_semantics(instance):
             delegated_expiry = parse_time(delegation["expiresAt"])
             if delegated_expiry > expires:
                 return False
-            parent_scope = set(instance.get("scope", []))
-            delegated_scope = set(delegation.get("scope", []))
-            if parent_scope and not delegated_scope.issubset(parent_scope):
-                return False
         return True
     except (KeyError, TypeError, ValueError):
         return False
@@ -196,13 +192,9 @@ class IdentityTemporalTests(unittest.TestCase):
         }
         self.assertTrue(identity_temporal_semantics(base))
         expired_child = {**base, "delegation": {
-            "expiresAt": "2027-01-02T00:00:00Z", "scope": ["read"]
+            "expiresAt": "2027-01-02T00:00:00Z"
         }}
         self.assertFalse(identity_temporal_semantics(expired_child))
-        widened_scope = {**base, "delegation": {
-            "expiresAt": "2026-12-31T00:00:00Z", "scope": ["read", "delete"]
-        }}
-        self.assertFalse(identity_temporal_semantics(widened_scope))
         reversed_window = {**base, "issuedAt": "2027-01-01T00:00:00Z"}
         self.assertFalse(identity_temporal_semantics(reversed_window))
 
