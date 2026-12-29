@@ -1,0 +1,67 @@
+{
+  "fixtureVersion": "1.0.0",
+  "profile": "openworks-digital-worker-manifest-mapping-policy",
+  "status": "experimental-policy-tests-not-a-wire-adapter",
+  "sources": {
+    "openworksManifest": {
+      "version": "0.1.0",
+      "schemaPath": "specifications/digital-worker-manifest/schema/manifest.schema.json",
+      "schemaBlobSha": "288ade9d06f2bf34c86a7d51eba64a37f0155624"
+    },
+    "a2a": {
+      "releaseTag": "v1.0.1",
+      "repository": "a2aproject/A2A",
+      "commit": "3303592588e388e62e0f69f701af531d2f4e3991",
+      "specificationBlobSha": "382185a53b312cd6a60f5ac536ec5a356437ce77",
+      "status": "version-pinned-research-baseline"
+    },
+    "worksWithAgents": {
+      "manifestVersion": "1.1.0",
+      "repository": "workswithagents/specs",
+      "path": "capability-manifest.md",
+      "contentBlobSha": "71d973a8b0cb265dcb2b5ea531dcca51b0c42e55",
+      "status": "content-pinned-research-only-upstream-immutable-commit-required"
+    }
+  },
+  "classifications": ["direct", "derived", "lossy", "unsupported"],
+  "a2a": {
+    "direct": ["name", "description"],
+    "derived": ["capabilities[].id"],
+    "lossy": ["issuer.name", "issuer.identifier", "interfaces", "compatibility.protocols", "documentation[]"],
+    "unsupported": ["workerId", "compatibility.schemas", "extensions"],
+    "requiredTargetFieldsNotDerivable": ["version", "supportedInterfaces", "skills"]
+  },
+  "worksWithAgents": {
+    "direct": ["capabilities[].description"],
+    "derived": ["workerId"],
+    "lossy": ["description", "compatibility"],
+    "unsupported": ["name", "capabilities[].id", "interfaces", "issuer", "documentation", "extensions"],
+    "targetFieldsNotSafelyDerivable": ["endpoint", "status", "metrics", "trust_score", "heartbeat"]
+  },
+  "negativeCases": [
+    {
+      "id": "MAP-NEG-001",
+      "description": "Do not invent A2A endpoint or supported interface",
+      "forbiddenTargetFields": ["supportedInterfaces", "url", "endpoint"]
+    },
+    {
+      "id": "MAP-NEG-002",
+      "description": "Do not promote descriptive capability IDs into authorization grants",
+      "forbiddenTargetFields": ["authorization", "permissions", "grants"]
+    },
+    {
+      "id": "MAP-NEG-003",
+      "description": "Do not fabricate operational trust or health signals",
+      "forbiddenTargetFields": ["status", "metrics", "trust_score", "heartbeat"]
+    },
+    {
+      "id": "MAP-NEG-004",
+      "description": "Do not infer identity proof or issuer verification from descriptive issuer metadata",
+      "forbiddenTargetFields": ["verifiedIssuer", "credential", "proof", "verificationMethod"]
+    }
+  ],
+  "expectedDisposition": {
+    "a2a": "blocked-incomplete-target-card",
+    "worksWithAgents": "blocked-no-lossless-agent-id-endpoint-or-operational-state-mapping"
+  }
+}
