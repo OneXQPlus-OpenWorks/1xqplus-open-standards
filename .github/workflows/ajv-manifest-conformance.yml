@@ -3,15 +3,16 @@ name: Experimental Ajv Cross-Validator Check
 on:
   pull_request:
     paths:
-      - "specifications/digital-worker-manifest/**"
+      - "specifications/**"
       - "tools/ajv-manifest-conformance.mjs"
+      - "tools/draft-profile-conformance-ajv.mjs"
       - ".github/workflows/ajv-manifest-conformance.yml"
   push:
     branches:
       - "main"
       - "foundation/r1-public-repository-foundation"
     paths:
-      - "specifications/digital-worker-manifest/**"
+      - "specifications/**"
       - "tools/ajv-manifest-conformance.mjs"
       - ".github/workflows/ajv-manifest-conformance.yml"
   workflow_dispatch:
@@ -39,5 +40,8 @@ jobs:
       - name: Install pinned independent validator and URI format plugin
         run: npm install --no-save --no-package-lock ajv@8.21.0 ajv-formats@3.0.1
 
-      - name: Run seven-vector Ajv cross-validator check
+      - name: Run seven-vector manifest cross-validator check
         run: node tools/ajv-manifest-conformance.mjs
+
+      - name: Run four additional draft-profile suites
+        run: node tools/draft-profile-conformance-ajv.mjs
