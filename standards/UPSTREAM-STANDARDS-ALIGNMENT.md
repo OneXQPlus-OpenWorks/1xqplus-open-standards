@@ -14,9 +14,9 @@ OpenWorks will reuse established public protocols where they solve an existing i
 |---|---|---|---|
 | JSON data model and validation | JSON Schema Draft 2020-12 — https://json-schema.org/draft/2020-12 | Canonical schema dialect for machine-readable OpenWorks profiles unless a profile explicitly states otherwise | Declare exact dialect URI; test schema and format assertions; do not redefine JSON Schema keywords |
 | JSON Schema implementations | Hyperjump — https://github.com/hyperjump-io/json-schema | Optional independent validator implementation for internal cross-validation | Pin exact package version; record configuration; distinguish OpenWorks-run CI from an upstream-maintained report |
-| Agent-to-agent communication | A2A Protocol — https://github.com/a2aproject/A2A and https://a2a-protocol.org/ | Referenced protocol for agent discovery, task exchange, and peer collaboration | Map OpenWorks agent identity/capability/workflow metadata to A2A Agent Cards and task semantics; do not restate A2A wire protocol |
-| Tool and context integration | Model Context Protocol — https://modelcontextprotocol.io/ and https://github.com/modelcontextprotocol | Referenced protocol for tools, resources, and prompts | OpenWorks MCP Integration Contract is an integration profile, not a replacement for MCP; record exact protocol version and transport |
-| Agent ecosystem vocabulary and profiles | Works With Agents specifications — https://github.com/workswithagents/specs and https://workswithagents.dev/specs/ | Comparative reference for capability, identity, discovery, trust, and coordination concepts | Maintain a mapping and gap analysis; do not copy specifications or imply endorsement |
+| Agent-to-agent communication | A2A Protocol — https://github.com/a2aproject/A2A and https://a2a-protocol.org/ | Referenced protocol for agent discovery, task exchange, and peer collaboration | Review the released 1.0.x Agent Card schema and protocol behavior; pin the exact release/tag used by each mapping record |
+| Tool and context integration | Model Context Protocol — https://modelcontextprotocol.io/ and https://github.com/modelcontextprotocol | Referenced protocol for tools, resources, and prompts | OpenWorks MCP Integration Contract is an integration profile, not a replacement for MCP; baseline pinned to official stable revision 2026-07-28 |
+| Agent ecosystem vocabulary and profiles | Works With Agents specifications — https://github.com/workswithagents/specs and https://workswithagents.dev/specs/ | Comparative reference for capability, identity, discovery, trust, and coordination concepts | Maintain a mapping and gap analysis; pin each published specification identifier/version; do not copy specifications or imply endorsement |
 
 ## 3. Layer boundaries
 
@@ -44,7 +44,6 @@ No manifest, Agent Card, MCP tool description, WWA profile, or schema validation
 ## 5. Compatibility process
 
 For every upstream dependency or normative reference, maintain:
-
 - Canonical project and specification URL.
 - Exact released version or commit/tag used for the compatibility review.
 - License and attribution record for any reused text or artifacts.
@@ -70,10 +69,10 @@ The OpenWorks CI may run upstream implementations as validators. Such results ar
 ## 8. Initial version baseline
 
 - JSON Schema: Draft 2020-12.
-- A2A: released protocol version 1.0.0 as the initial mapping baseline; review release notes before claiming compatibility.
-- MCP: exact release version to be recorded in the MCP profile before implementation; do not infer a version from a moving documentation URL.
-- Works With Agents: reference the published specification identifiers and versions individually; do not treat the whole repository as one indivisible normative dependency.
-- Hyperjump: select and pin a package release only after the conformance runner has been tested against the seven published manifest vectors.
+- A2A: released 1.0.x family; exact tag and schema digest must be recorded in the specific mapping record before compatibility claims.
+- MCP: official stable revision 2026-07-28; earlier revisions are not presumed compatible.
+- Works With Agents: published Agent Capability Manifest 1.1.0 is a comparative reference only; pin individual specification versions before mapping.
+- Hyperjump: pin the package release and record configuration for each CI run.
 
 ## 9. Acceptance criteria
 
