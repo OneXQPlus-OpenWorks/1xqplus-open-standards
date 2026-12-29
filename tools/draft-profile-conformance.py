@@ -14,8 +14,45 @@ PROFILES = [
 def read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
+def workflow_semantics(instance):
+    steps = instance.get("steps", [])
+    ids = [step.get("stepId") for step in steps]
+    if any(not isinstance(step_id, str) for step_id in ids):
+        return False
+    if len(ids) != len(set(ids)):
+        return False
+    known = set(ids)
+    graph = {}
+    for step in steps:
+        step_id = step["stepId"]
+        dependencies = step.get("dependsOn", [])
+        if len(dependencies) != len(set(dependencies)):
+            return False
+        if step_id in dependencies or any(dep not in known for dep in dependencies):
+            return False
+        graph[step_id] = dependencies
+
+    visiting = set()
+    visited = set()
+    def visit(node):
+        if node in visiting:
+            return False
+        if node in visited:
+            return True
+        visiting.add(node)
+        for dependency in graph[node]:
+            if not visit(dependency):
+                return False
+        visiting.remove(node)
+        visited.add(node)
+        return True
+
+    return all(visit(node) for node in graph)
+
 total = 0
 failed = 0
+semantic_total = 0
+semantic_failed = 0
 format_checker = FormatChecker()
 
 for catalogue_name in PROFILES:
@@ -44,14 +81,27 @@ for catalogue_name in PROFILES:
             "passed": passed
         }, sort_keys=True))
 
+        if catalogue["profile"] == "workflow-interoperability" and "expectedSemanticValid" in vector:
+            semantic_total += 1
+            actual_semantic = workflow_semantics(vector["instance"]) if actual_valid else False
+            semantic_passed = actual_semantic == vector["expectedSemanticValid"]
+            if not semantic_passed:
+                semantic_failed += 1
+            print(json.dumps({
+                "profile": catalogue["profile"],
+                "id": vector["id"],
+                "expectedSemanticValid": vector["expectedSemanticValid"],
+                "actualSemanticValid": actual_semantic,
+                "semanticPassed": semantic_passed
+            }, sort_keys=True))
+
 print(json.dumps({
     "validator": "python-jsonschema",
     "version": "4.23.0",
     "dialect": "Draft 2020-12",
     "formatAssertion": "FormatChecker enabled",
-    "total": total,
-    "passed": total - failed,
-    "failed": failed
+    "schemaVectors": {"total": total, "passed": total - failed, "failed": failed},
+    "workflowSemanticVectors": {"total": semantic_total, "passed": semantic_total - semantic_failed, "failed": semantic_failed}
 }, sort_keys=True))
 
-sys.exit(1 if failed else 0)
+sys.exit(1 if failed or semantic_failed else 0)
