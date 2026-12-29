@@ -28,4 +28,5 @@ jobs:
       - name: Verify DCO sign-off on commits after the published baseline
         env:
           DCO_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          DCO_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: node tools/check-dco.mjs
