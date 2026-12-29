@@ -22,7 +22,10 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
-      - name: Test DCO checker behavior\n        run: node --test tools/check-dco.test.mjs\n\n      - name: Verify DCO sign-off on commits after the published baseline
+      - name: Test DCO checker behavior
+        run: node --test tools/check-dco.test.mjs
+
+      - name: Verify DCO sign-off on commits after the published baseline
         env:
           DCO_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node tools/check-dco.mjs
