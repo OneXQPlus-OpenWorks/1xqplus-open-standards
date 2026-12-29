@@ -1,0 +1,23 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://onexqplus-openworks.github.io/1xqplus-open-standards/schemas/mcp-integration-contract/0.1.0/schema.json",
+  "title":"MCP Integration Contract 0.1.0",
+  "description":"An integration profile descriptor; it does not redefine MCP or authorize tool invocation.",
+  "type":"object",
+  "required":["integrationId","contractVersion","publisher","protocolVersion","role","transport","security"],
+  "properties":{
+    "integrationId":{"type":"string","minLength":3,"maxLength":256,"pattern":"^[a-zA-Z0-9][a-zA-Z0-9._:/-]*$"},
+    "contractVersion":{"const":"0.1.0"},
+    "publisher":{"type":"string","minLength":1,"maxLength":256},
+    "protocolVersion":{"type":"string","pattern":"^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"},
+    "role":{"enum":["client","server","both"]},
+    "transport":{"enum":["stdio","streamable-http"]},
+    "endpoint":{"type":"string","format":"uri","maxLength":2048},
+    "security":{"type":"object","required":["authentication","authorizationRequired"],"properties":{"authentication":{"enum":["none","oauth2","mutual-tls","environment-provided","other"]},"authorizationRequired":{"const":true},"secretReference":{"type":"string","maxLength":512}},"additionalProperties":false},
+    "tools":{"type":"array","maxItems":200,"items":{"type":"object","required":["name","description","sideEffects"],"properties":{"name":{"type":"string","minLength":1,"maxLength":128},"description":{"type":"string","minLength":1,"maxLength":2000},"inputSchema":{"type":"object"},"sideEffects":{"type":"array","uniqueItems":true,"items":{"enum":["read","write","delete","external-communication","financial","sensitive-data","system-control"]}}},"additionalProperties":false}},
+    "resources":{"type":"array","maxItems":200,"items":{"type":"object","required":["uri","mimeType"],"properties":{"uri":{"type":"string","format":"uri-reference","maxLength":2048},"mimeType":{"type":"string","maxLength":128},"sensitivity":{"enum":["public","internal","confidential","restricted"]}},"additionalProperties":false}},
+    "prompts":{"type":"array","maxItems":200,"items":{"type":"object","required":["name","description"],"properties":{"name":{"type":"string","maxLength":128},"description":{"type":"string","maxLength":2000}},"additionalProperties":false}}
+  },
+  "allOf":[{"if":{"properties":{"transport":{"const":"streamable-http"}},"required":["transport"]},"then":{"required":["endpoint"]}},{"if":{"properties":{"transport":{"const":"stdio"}},"required":["transport"]},"then":{"not":{"required":["endpoint"]}}}],
+  "additionalProperties":false
+}
