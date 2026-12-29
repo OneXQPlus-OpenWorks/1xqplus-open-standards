@@ -109,7 +109,7 @@ External reviewers do not receive write access by default. Review participation 
 
 - [ ] Confirm license scope and file-level exceptions.
 - [ ] Establish and maintain the provenance register.
-- [ ] Decide whether to adopt DCO 1.1; publish exact text and enforcement only after approval.
+- [x] Adopt DCO 1.1 prospectively; publish exact text, contribution instructions, and automated enforcement baseline.
 - [ ] Commission legal review of patent-policy options before Candidate/Stable.
 - [ ] Publish maintainer roles, decision classes, conflict process, and status lifecycle.
 - [ ] Document security triage ownership and realistic response capacity.
