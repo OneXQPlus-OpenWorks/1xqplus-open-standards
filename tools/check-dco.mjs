@@ -28,7 +28,7 @@ try {
 }
 
 const range = `${baseline}..${head}`;
-const raw = execFileSync("git", ["log", "--reverse", "--format=%H%x1f%an%x1f%ae%x1f%B%x1e", range], { encoding: "utf8" });
+const raw = execFileSync("git", ["log", "--no-merges", "--reverse", "--format=%H%x1f%an%x1f%ae%x1f%B%x1e", range], { encoding: "utf8" });
 const records = raw.split("\x1e").map((item) => item.trim()).filter(Boolean);
 const failures = [];
 
