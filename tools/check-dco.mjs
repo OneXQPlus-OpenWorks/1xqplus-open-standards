@@ -1,15 +1,23 @@
 import { execFileSync } from "node:child_process";
 
 const head = process.env.DCO_HEAD_SHA;
-if (!head) throw new Error("DCO_HEAD_SHA is required.");
+const base = process.env.DCO_BASE_SHA;
+if (!head || !base) throw new Error("DCO_HEAD_SHA and DCO_BASE_SHA are required.");
 
 const baseline = execFileSync("git", [
   "log", "--reverse", "--format=%H", "--diff-filter=A", "--", "DCO-ENFORCEMENT-BASELINE"
 ], { encoding: "utf8" }).trim().split("\n")[0];
 
 if (!baseline) {
-  console.error("DCO baseline marker is missing. The DCO policy bootstrap must be merged before enforcing new contributions.");
+  console.error("DCO baseline marker is missing from the pull request head.");
   process.exit(2);
+}
+
+try {
+  execFileSync("git", ["merge-base", "--is-ancestor", baseline, base], { stdio: "ignore" });
+} catch {
+  console.log("DCO bootstrap contribution: the target branch does not yet contain the published baseline. Enforcement starts on contributions targeting a branch that includes this baseline.");
+  process.exit(0);
 }
 
 try {
