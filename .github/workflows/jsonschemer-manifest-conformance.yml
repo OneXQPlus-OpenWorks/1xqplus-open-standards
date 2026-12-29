@@ -3,15 +3,16 @@ name: Experimental JSONSchemer Cross-Validator Check
 on:
   pull_request:
     paths:
-      - "specifications/digital-worker-manifest/**"
+      - "specifications/**"
       - "tools/jsonschemer-manifest-conformance.rb"
+      - "tools/draft-profile-conformance-jsonschemer.rb"
       - ".github/workflows/jsonschemer-manifest-conformance.yml"
   push:
     branches:
       - "main"
       - "foundation/r1-public-repository-foundation"
     paths:
-      - "specifications/digital-worker-manifest/**"
+      - "specifications/**"
       - "tools/jsonschemer-manifest-conformance.rb"
       - ".github/workflows/jsonschemer-manifest-conformance.yml"
   workflow_dispatch:
@@ -39,5 +40,8 @@ jobs:
       - name: Install pinned JSONSchemer validator
         run: gem install json_schemer -v 2.5.0 --no-document
 
-      - name: Run seven-vector JSONSchemer cross-validator check
+      - name: Run seven-vector manifest cross-validator check
         run: ruby tools/jsonschemer-manifest-conformance.rb
+
+      - name: Run four additional draft-profile suites
+        run: ruby tools/draft-profile-conformance-jsonschemer.rb

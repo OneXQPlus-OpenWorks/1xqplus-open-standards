@@ -3,17 +3,20 @@ name: Validate Digital Worker Manifest
 on:
   pull_request:
     paths:
-      - "specifications/digital-worker-manifest/**"
+      - "specifications/**"
       - "tests/test_digital_worker_manifest.py"
+      - "tests/test_security_adversarial.py"
       - "tools/manifest-conformance.py"
+      - "tools/draft-profile-conformance.py"
       - ".github/workflows/validate-digital-worker-manifest.yml"
   push:
     branches:
       - "main"
       - "foundation/r1-public-repository-foundation"
     paths:
-      - "specifications/digital-worker-manifest/**"
+      - "specifications/**"
       - "tests/test_digital_worker_manifest.py"
+      - "tests/test_security_adversarial.py"
       - "tools/manifest-conformance.py"
       - ".github/workflows/validate-digital-worker-manifest.yml"
   workflow_dispatch:
@@ -43,3 +46,12 @@ jobs:
 
       - name: Run schema, test-vector, and conformance-runner tests
         run: python -m unittest discover -s tests -p "test_digital_worker_manifest.py" -v
+
+      - name: Run four additional draft-profile suites
+        run: python tools/draft-profile-conformance.py
+
+      - name: Run adversarial resource, reference, secret, workflow and identity checks
+        run: python -m unittest discover -s tests -p "test_security_adversarial.py" -v
+
+      - name: Run executable A2A and Works With Agents mapping-policy fixtures
+        run: python -m unittest discover -s tests -p "test_manifest_mapping.py" -v

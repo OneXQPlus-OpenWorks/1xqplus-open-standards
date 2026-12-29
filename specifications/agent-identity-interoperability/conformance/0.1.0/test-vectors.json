@@ -1,0 +1,8 @@
+{
+ "profile":"agent-identity-interoperability","version":"0.1.0","schema":"../../schema/agent-identity.schema.json",
+ "vectors":[
+  {"id":"agent-identity-minimal-valid","expectedValid":true,"instance":{"profileVersion":"0.1.0","subject":"urn:example:agent:research","issuer":"https://issuer.example.org","audience":"urn:example:service:catalog","issuedAt":"2026-12-29T00:00:00Z","expiresAt":"2027-01-01T00:00:00Z","credentialType":["AgentIdentityCredential"],"verificationKey":{"keyId":"issuer-key-2026-01","algorithm":"EdDSA","publicKeyReference":"https://issuer.example.org/keys/2026-01"}}},
+  {"id":"agent-identity-missing-audience-invalid","expectedValid":false,"instance":{"profileVersion":"0.1.0","subject":"urn:example:agent:research","issuer":"https://issuer.example.org","issuedAt":"2026-12-29T00:00:00Z","expiresAt":"2027-01-01T00:00:00Z","credentialType":["AgentIdentityCredential"],"verificationKey":{"keyId":"issuer-key-2026-01","algorithm":"EdDSA","publicKeyReference":"https://issuer.example.org/keys/2026-01"}}},
+  {"id":"agent-identity-unbounded-delegation-invalid","expectedValid":false,"instance":{"profileVersion":"0.1.0","subject":"urn:example:agent:research","issuer":"https://issuer.example.org","audience":"urn:example:service:catalog","issuedAt":"2026-12-29T00:00:00Z","expiresAt":"2027-01-01T00:00:00Z","credentialType":["AgentIdentityCredential"],"verificationKey":{"keyId":"issuer-key-2026-01","algorithm":"EdDSA","publicKeyReference":"https://issuer.example.org/keys/2026-01"},"delegation":{"subject":"urn:example:agent:sub","audience":"urn:example:service:catalog","purpose":"execute","scope":[],"expiresAt":"2027-01-01T00:00:00Z"}}}
+ ]
+}

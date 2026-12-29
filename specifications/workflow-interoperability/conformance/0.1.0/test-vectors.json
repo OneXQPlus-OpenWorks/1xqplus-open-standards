@@ -1,0 +1,13 @@
+{
+ "profile":"workflow-interoperability","version":"0.1.0","schema":"../../schema/workflow.schema.json",
+ "vectors":[
+  {"id":"workflow-single-step-valid","expectedValid":true,"expectedSemanticValid":true,"instance":{"workflowId":"org.example.document-review","version":"0.1.0","title":"Document review","steps":[{"stepId":"fetch","capabilityRef":"urn:example:capability:fetch","timeoutSeconds":60}]}},
+  {"id":"workflow-missing-step-id-invalid","expectedValid":false,"expectedSemanticValid":false,"instance":{"workflowId":"org.example.document-review","version":"0.1.0","title":"Document review","steps":[{"capabilityRef":"urn:example:capability:fetch"}]}},
+  {"id":"workflow-unsafe-retry-invalid","expectedValid":false,"expectedSemanticValid":false,"instance":{"workflowId":"org.example.document-review","version":"0.1.0","title":"Document review","steps":[{"stepId":"charge","capabilityRef":"urn:example:billing:charge","retry":{"maxAttempts":3,"idempotent":false}}]}},
+  {"id":"workflow-valid-dag","expectedValid":true,"expectedSemanticValid":true,"instance":{"workflowId":"org.example.pipeline","version":"0.1.0","title":"Valid DAG","steps":[{"stepId":"fetch","capabilityRef":"urn:example:fetch"},{"stepId":"transform","capabilityRef":"urn:example:transform","dependsOn":["fetch"]},{"stepId":"publish","capabilityRef":"urn:example:publish","dependsOn":["transform"]}]}},
+  {"id":"workflow-duplicate-step-id-invalid","expectedValid":true,"expectedSemanticValid":false,"instance":{"workflowId":"org.example.pipeline","version":"0.1.0","title":"Duplicate IDs","steps":[{"stepId":"fetch","capabilityRef":"urn:example:fetch"},{"stepId":"fetch","capabilityRef":"urn:example:other"}]}},
+  {"id":"workflow-dangling-dependency-invalid","expectedValid":true,"expectedSemanticValid":false,"instance":{"workflowId":"org.example.pipeline","version":"0.1.0","title":"Dangling dependency","steps":[{"stepId":"publish","capabilityRef":"urn:example:publish","dependsOn":["missing"]}]}},
+  {"id":"workflow-self-dependency-invalid","expectedValid":true,"expectedSemanticValid":false,"instance":{"workflowId":"org.example.pipeline","version":"0.1.0","title":"Self dependency","steps":[{"stepId":"fetch","capabilityRef":"urn:example:fetch","dependsOn":["fetch"]}]}},
+  {"id":"workflow-cycle-invalid","expectedValid":true,"expectedSemanticValid":false,"instance":{"workflowId":"org.example.pipeline","version":"0.1.0","title":"Cycle","steps":[{"stepId":"a","capabilityRef":"urn:example:a","dependsOn":["b"]},{"stepId":"b","capabilityRef":"urn:example:b","dependsOn":["a"]}]}}
+ ]
+}

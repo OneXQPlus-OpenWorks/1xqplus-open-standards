@@ -38,6 +38,16 @@ These terms do not transfer ownership of your contribution. If you cannot agree 
 
 See [LICENSES/README.md](LICENSES/README.md) for the license map and [LICENSE-DOCUMENTATION.md](LICENSE-DOCUMENTATION.md) for documentation scope.
 
+## Developer Certificate of Origin (DCO)
+
+Effective for new commits after the `DCO-ENFORCEMENT-BASELINE` marker reaches the target branch, every commit submitted for inclusion MUST include a `Signed-off-by: Full Name <email>` trailer matching the commit author's name and email. Use `git commit -s` when creating each commit.
+
+The repository includes the unmodified Developer Certificate of Origin 1.1 text in [DCO](DCO). Read it before signing off. A sign-off is the contributor's personal certification; do not add a sign-off for another person or certify work you are not entitled to submit.
+
+Commits already present at the published `DCO-ENFORCEMENT-BASELINE` marker are grandfathered to avoid retroactively asserting consent on behalf of prior authors. New commits after that baseline are checked automatically by the DCO workflow. Branches must include the baseline; update an older branch from the current target branch before review.
+
+DCO sign-off does not replace or modify the repository's file-level licenses: software remains Apache-2.0 and specifications/documentation remain CC BY 4.0. DCO is an attestation, not a copyright transfer, patent grant, CLA, or substitute license.
+
 ## Security
 
 Do not report vulnerabilities in public issues. Follow [SECURITY.md](SECURITY.md) for private reporting instructions.

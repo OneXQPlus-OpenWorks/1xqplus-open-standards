@@ -1,0 +1,10 @@
+{
+ "profile":"mcp-integration-contract","version":"0.1.0","schema":"../../schema/mcp-integration.schema.json",
+ "vectors":[
+  {"id":"mcp-server-valid","expectedValid":true,"instance":{"integrationId":"org.example.docs","contractVersion":"0.1.0","publisher":"Example Org","protocolVersion":"2026-07-28","role":"server","transport":"streamable-http","endpoint":"https://mcp.example.org/mcp","security":{"authentication":"oauth2","authorizationRequired":true},"tools":[{"name":"search","description":"Search docs","sideEffects":["read"]}]}},
+  {"id":"mcp-missing-security-invalid","expectedValid":false,"instance":{"integrationId":"org.example.docs","contractVersion":"0.1.0","publisher":"Example Org","protocolVersion":"2026-07-28","role":"server","transport":"streamable-http","endpoint":"https://mcp.example.org/mcp"}},
+  {"id":"mcp-stdio-endpoint-invalid","expectedValid":false,"instance":{"integrationId":"org.example.docs","contractVersion":"0.1.0","publisher":"Example Org","protocolVersion":"2026-07-28","role":"client","transport":"stdio","endpoint":"https://mcp.example.org/mcp","security":{"authentication":"none","authorizationRequired":true}}},
+  {"id":"mcp-previous-protocol-version-invalid","expectedValid":false,"instance":{"integrationId":"org.example.docs","contractVersion":"0.1.0","publisher":"Example Org","protocolVersion":"2025-11-25","role":"server","transport":"streamable-http","endpoint":"https://mcp.example.org/mcp","security":{"authentication":"oauth2","authorizationRequired":true}}},
+  {"id":"mcp-http-requires-https-invalid","expectedValid":false,"instance":{"integrationId":"org.example.docs","contractVersion":"0.1.0","publisher":"Example Org","protocolVersion":"2026-07-28","role":"server","transport":"streamable-http","endpoint":"http://mcp.example.org/mcp","security":{"authentication":"oauth2","authorizationRequired":true}}}
+ ]
+}

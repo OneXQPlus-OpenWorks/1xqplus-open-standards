@@ -1,0 +1,48 @@
+name: Experimental Hyperjump Cross-Validator Check
+
+on:
+  pull_request:
+    paths:
+      - "specifications/**"
+      - "tools/hyperjump-manifest-conformance.mjs"
+      - "tools/draft-profile-conformance.mjs"
+      - "tools/draft-profile-conformance.mjs"
+      - ".github/workflows/hyperjump-manifest-conformance.yml"
+  push:
+    branches:
+      - "main"
+      - "foundation/r1-public-repository-foundation"
+    paths:
+      - "specifications/**"
+      - "tools/hyperjump-manifest-conformance.mjs"
+      - ".github/workflows/hyperjump-manifest-conformance.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hyperjump-manifest-conformance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hyperjump-cross-validator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned Hyperjump validator
+        run: npm install --no-save --no-package-lock @hyperjump/json-schema@1.18.1
+
+      - name: Run seven-vector manifest cross-validator check
+        run: node tools/hyperjump-manifest-conformance.mjs
+
+      - name: Run four additional draft-profile conformance suites
+        run: node tools/draft-profile-conformance.mjs
