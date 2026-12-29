@@ -1,0 +1,3 @@
+DCO 1.1 enforcement baseline marker.
+
+All commits reachable before the commit that adds this file are grandfathered for the initial policy rollout. Every new commit after this baseline must include a matching Signed-off-by trailer under DCO 1.1. This file is a permanent machine-readable boundary; do not remove or move it without a reviewed governance change.
