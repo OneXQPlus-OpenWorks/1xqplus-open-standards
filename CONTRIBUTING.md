@@ -40,7 +40,7 @@ See [LICENSES/README.md](LICENSES/README.md) for the license map and [LICENSE-DO
 
 ## Developer Certificate of Origin (DCO)
 
-Effective for new commits after the published DCO baseline branch is established, every commit submitted for inclusion MUST include a `Signed-off-by: Full Name <email>` trailer matching the commit author's name and email. Use `git commit -s` when creating each commit.
+Effective for new commits after the `DCO-ENFORCEMENT-BASELINE` marker reaches the target branch, every commit submitted for inclusion MUST include a `Signed-off-by: Full Name <email>` trailer matching the commit author's name and email. Use `git commit -s` when creating each commit.
 
 The repository includes the unmodified Developer Certificate of Origin 1.1 text in [DCO](DCO). Read it before signing off. A sign-off is the contributor's personal certification; do not add a sign-off for another person or certify work you are not entitled to submit.
 
