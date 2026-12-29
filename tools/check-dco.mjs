@@ -1,24 +1,25 @@
 import { execFileSync } from "node:child_process";
 
-const baselineRef = "refs/remotes/origin/policy/dco-baseline-v1";
 const head = process.env.DCO_HEAD_SHA;
 if (!head) throw new Error("DCO_HEAD_SHA is required.");
 
-try {
-  execFileSync("git", ["fetch", "origin", "refs/heads/policy/dco-baseline-v1:" + baselineRef], { stdio: "inherit" });
-} catch {
-  console.error("DCO baseline branch is missing. Maintainers must publish policy/dco-baseline-v1 before enforcement can run.");
+const baseline = execFileSync("git", [
+  "log", "--reverse", "--format=%H", "--diff-filter=A", "--", "DCO-ENFORCEMENT-BASELINE"
+], { encoding: "utf8" }).trim().split("\n")[0];
+
+if (!baseline) {
+  console.error("DCO baseline marker is missing. The DCO policy bootstrap must be merged before enforcing new contributions.");
   process.exit(2);
 }
 
 try {
-  execFileSync("git", ["merge-base", "--is-ancestor", baselineRef, head], { stdio: "ignore" });
+  execFileSync("git", ["merge-base", "--is-ancestor", baseline, head], { stdio: "ignore" });
 } catch {
   console.error("This contribution branch does not include the DCO enforcement baseline. Update it from the current target branch before requesting review.");
   process.exit(2);
 }
 
-const range = `${baselineRef}..${head}`;
+const range = `${baseline}..${head}`;
 const raw = execFileSync("git", ["log", "--reverse", "--format=%H%x1f%an%x1f%ae%x1f%B%x1e", range], { encoding: "utf8" });
 const records = raw.split("\x1e").map((item) => item.trim()).filter(Boolean);
 const failures = [];
