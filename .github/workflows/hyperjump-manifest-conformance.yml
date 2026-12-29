@@ -6,13 +6,14 @@ on:
       - "specifications/**"
       - "tools/hyperjump-manifest-conformance.mjs"
       - "tools/draft-profile-conformance.mjs"
+      - "tools/draft-profile-conformance.mjs"
       - ".github/workflows/hyperjump-manifest-conformance.yml"
   push:
     branches:
       - "main"
       - "foundation/r1-public-repository-foundation"
     paths:
-      - "specifications/digital-worker-manifest/**"
+      - "specifications/**"
       - "tools/hyperjump-manifest-conformance.mjs"
       - ".github/workflows/hyperjump-manifest-conformance.yml"
   workflow_dispatch:
