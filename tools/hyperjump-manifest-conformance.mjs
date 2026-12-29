@@ -10,7 +10,7 @@ import "@hyperjump/json-schema/formats";
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const gitBlobSha = (path) => {
   const content = readFileSync(path);
-  return createHash("sha1").update(`blob ${content.length}\\0`).update(content).digest("hex");
+  return createHash("sha1").update(`blob ${content.length}\0`).update(content).digest("hex");
 };
 
 const cataloguePath = "specifications/digital-worker-manifest/conformance/0.1.0/test-vectors.json";
