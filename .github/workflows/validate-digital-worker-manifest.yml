@@ -3,16 +3,17 @@ name: Validate Digital Worker Manifest
 on:
   pull_request:
     paths:
-      - "specifications/digital-worker-manifest/**"
+      - "specifications/**"
       - "tests/test_digital_worker_manifest.py"
       - "tools/manifest-conformance.py"
+      - "tools/draft-profile-conformance.py"
       - ".github/workflows/validate-digital-worker-manifest.yml"
   push:
     branches:
       - "main"
       - "foundation/r1-public-repository-foundation"
     paths:
-      - "specifications/digital-worker-manifest/**"
+      - "specifications/**"
       - "tests/test_digital_worker_manifest.py"
       - "tools/manifest-conformance.py"
       - ".github/workflows/validate-digital-worker-manifest.yml"
@@ -43,3 +44,6 @@ jobs:
 
       - name: Run schema, test-vector, and conformance-runner tests
         run: python -m unittest discover -s tests -p "test_digital_worker_manifest.py" -v
+
+      - name: Run four additional draft-profile suites
+        run: python tools/draft-profile-conformance.py
