@@ -29,18 +29,15 @@ No third-party material should be copied into the repository until its provenanc
 
 ## 3. Contributor rights process
 
-### Proposed default: Developer Certificate of Origin (DCO) 1.1
+### DCO 1.1 adoption proposal and activation boundary
 
-The project should evaluate adopting DCO 1.1 with sign-off on each contribution as the initial lightweight provenance attestation. DCO is intended to record that contributors have the right to submit their work under the applicable project license; it does not transfer copyright ownership.
+This pull request proposes adopting the unmodified DCO 1.1 text as the project's lightweight contribution provenance attestation. The exact text, contribution instructions, automated checker, and workflow are included in this branch. DCO does not transfer copyright ownership or alter the file-level licenses.
 
-Before adoption, maintainers must:
-1. Review the official DCO text and its applicability to both code and documentation contributions.
-2. Decide whether one sign-off can accurately cover the repository's Apache-2.0 and CC BY 4.0 contribution paths.
-3. Publish the exact DCO text and explain the sign-off process.
-4. Add a documented verification method (for example, a DCO check) and test it on a non-protected branch.
-5. Define an exception and correction process for mistaken or missing sign-offs.
+The proposed sign-off applies to original contributions submitted under the repository's existing dual-license map: Apache-2.0 for software and CC BY 4.0 for original specifications/documentation. Contributors must read DCO 1.1 and sign only for work they are entitled to submit.
 
-Until those steps are approved and implemented, DCO is a proposal only. Existing CONTRIBUTING.md contribution terms remain the current repository guidance. Do not claim DCO enforcement.
+**Activation boundary:** the policy and checker are staged in this pull request. Enforcement on the default branch begins only after this pull request is reviewed and merged. Until then, do not claim repository-wide DCO enforcement. The machine-readable `DCO-ENFORCEMENT-BASELINE` marker grandfathers all history before its addition; subsequent commits are checked for a matching author sign-off.
+
+Before merge, maintainers should verify the checker against signed, unsigned, and mismatched-signature test cases and confirm that the marker is preserved in the merged history. Missing or mistaken sign-offs must be corrected by the original contributor; maintainers must not forge sign-offs.
 
 A CLA should not be introduced by default. If future legal review finds that additional copyright or patent permissions are necessary, propose a separate CLA with explicit scope and approval before adoption.
 
@@ -109,7 +106,7 @@ External reviewers do not receive write access by default. Review participation 
 
 - [ ] Confirm license scope and file-level exceptions.
 - [ ] Establish and maintain the provenance register.
-- [x] Adopt DCO 1.1 prospectively; publish exact text, contribution instructions, and automated enforcement baseline.
+- [ ] Merge the DCO 1.1 policy and tested checker; enforcement starts only after the baseline marker reaches the default branch.
 - [ ] Commission legal review of patent-policy options before Candidate/Stable.
 - [ ] Publish maintainer roles, decision classes, conflict process, and status lifecycle.
 - [ ] Document security triage ownership and realistic response capacity.
