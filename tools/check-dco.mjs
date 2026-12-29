@@ -26,7 +26,7 @@ const failures = [];
 for (const record of records) {
   const [sha, authorName, authorEmail, ...messageParts] = record.split("\x1f");
   const message = messageParts.join("\x1f");
-  const trailers = [...message.matchAll(/^Signed-off-by:\\s*(.*?)\\s*<([^<>]+)>\\s*$/gim)];
+  const trailers = [...message.matchAll(/^Signed-off-by:\s*(.*?)\s*<([^<>]+)>\s*$/gim)];
   const matching = trailers.some((match) =>
     match[1].trim().toLowerCase() === authorName.trim().toLowerCase() &&
     match[2].trim().toLowerCase() === authorEmail.trim().toLowerCase()
