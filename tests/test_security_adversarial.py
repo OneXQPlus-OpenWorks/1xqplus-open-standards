@@ -19,6 +19,10 @@ SECRET_KEYS = {
 }
 
 
+def within_resource_limits(raw_document, value):
+    return len(raw_document) <= MAX_DOCUMENT_BYTES and walk_limits(value)
+
+
 def walk_limits(value):
     count = 0
     stack = [(value, 1)]
@@ -134,9 +138,11 @@ def workflow_graph_semantics(instance):
 
 
 class ResourceBoundaryTests(unittest.TestCase):
-    def test_document_size_limit(self):
-        self.assertLessEqual(len(b'{"ok":true}'), MAX_DOCUMENT_BYTES)
-        self.assertGreater(MAX_DOCUMENT_BYTES + 1, MAX_DOCUMENT_BYTES)
+    def test_document_size_limit_fails_closed(self):
+        small = b'{"ok":true}'
+        oversized = b"x" * (MAX_DOCUMENT_BYTES + 1)
+        self.assertTrue(within_resource_limits(small, {"ok": True}))
+        self.assertFalse(within_resource_limits(oversized, {"ok": True}))
 
     def test_depth_limit_fails_closed(self):
         shallow = {"a": {"b": 1}}
