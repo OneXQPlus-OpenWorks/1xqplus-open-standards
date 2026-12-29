@@ -52,3 +52,6 @@ jobs:
 
       - name: Run adversarial resource, reference, secret, workflow and identity checks
         run: python -m unittest discover -s tests -p "test_security_adversarial.py" -v
+
+      - name: Run executable A2A and Works With Agents mapping-policy fixtures
+        run: python -m unittest discover -s tests -p "test_manifest_mapping.py" -v
